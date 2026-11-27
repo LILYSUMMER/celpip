@@ -100,7 +100,7 @@ var TRAP=[
   why:'조건이 두 개(평일 오전 + 4시간 초과)인데 하나만 맞는 선택지들이 섞여 있어. 조건이 여러 개면 전부 맞는 걸 골라야 해.'}
 ];
 var READ=[
-{id:'r1',title:'Moving Day',ko:'이사 날',min:10,from:'Message from Dana',
+{id:'r1',title:'Moving Day',ko:'이사 날',min:11,from:'Message from Dana',
  body:"Hi Lena,\n\nThanks for offering to help on the twenty-second. I wanted to give you the details before the week gets away from me.\n\nThe truck is booked for eight in the morning, but the elevator in my building can only be reserved in two-hour blocks, and the only slot left was ten to twelve. So the plan is to carry everything down to the lobby first and load once the elevator is ours. Marcus is coming at nine with his brother, and the two of them will take the furniture. If you can be there by nine thirty, that would be perfect — the boxes are all packed and labelled, so it is really just carrying.\n\nOne thing I should warn you about: the loading zone out front is a fifteen-minute space, and the city has been ticketing it. We will have to move the truck around the corner between loads. Marcus has done this before and says it is fine, but it means someone needs to stay with the vehicle.\n\nMy new place is in Burnaby, about forty minutes out, and I have told the building manager there we will arrive around one. If we are badly behind, I will call her — she was clear that she leaves at four and will not stay late.\n\nLunch is on me. There is a good Vietnamese place two blocks from the new apartment.\n\nDana",
  qs:[
   {q:'Why is the elevator booked from ten to twelve?',
@@ -141,7 +141,7 @@ var READ=[
   {o:["I've been meaning to try that Vietnamese place",'I\'ll bring something from home','I\'ll cook at the new apartment','we can eat before we start'],a:0,
    ev:'There is a good Vietnamese place two blocks from the new apartment.',ko:'Dana가 베트남 식당을 언급했으니 그걸 받는 답장이야.'}]},
 
-{id:'r2',title:'Studio Term',ko:'공방 학기',min:10,from:'Message from Theo',
+{id:'r2',title:'Studio Term',ko:'공방 학기',min:11,from:'Message from Theo',
  body:"Hi Rosa,\n\nI'm writing about the Tuesday evening pottery class you signed up for. The studio's kiln failed its inspection last week, and the replacement will not be installed until the eighteenth. Rather than cancel the term, we are moving the first three sessions to the annex on Fraser Street, where there is a working kiln but only six wheels.\n\nBecause of that, the class is split. Students whose surnames begin A through L keep the Tuesday slot; M through Z move to Thursday for those three weeks. You are in the Thursday group. After the eighteenth everyone returns to Tuesday at the main studio.\n\nThe annex has no parking of its own, but the lot behind the library is free after six and it is a short walk. I would not rely on street parking — the permit zone starts at five.\n\nYour materials fee already covers the clay for the term, so there is nothing more to pay. If Thursdays genuinely do not work, I can move you to the morning section, though it meets at ten and I know you work.\n\nLet me know by Friday either way.\n\nTheo",
  qs:[
   {q:'Why are the first three sessions moving?',
@@ -182,7 +182,7 @@ var READ=[
   {o:['clay is already covered','kiln is fixed','class is cancelled','fee has gone up'],a:0,
    ev:'Your materials fee already covers the clay for the term',ko:'좋은 소식으로 받을 수 있는 건 재료비 포함이야.'}]},
 
-{id:'r3',title:'Swim Club',ko:'수영 클럽',min:10,from:'Message from Marguerite',
+{id:'r3',title:'Swim Club',ko:'수영 클럽',min:11,from:'Message from Marguerite',
  body:"Hi Sam,\n\nA few changes to the Tuesday swim before you turn up and find the pool full.\n\nThe city has given the six-to-seven slot to a children's lesson programme for the rest of the fall, so our club now has seven to eight. That is the only change to the time. The lanes are the bigger issue: we had four and we now have two, which means we will split into two groups and alternate weeks rather than squeeze eight people into a lane.\n\nYou are in Group B, so your first session is the week of the tenth, not this week. I know that is annoying when you have just paid.\n\nOn the deck: the far door by the sauna is locked after six now, so come through the main entrance and down the stairs. Your membership card will not open the turnstile after six either — tell the front desk you are with the swim club and they will buzz you through.\n\nIf two weeks between swims is too thin, the public lanes are open nine to ten on Thursdays and your membership covers that. It is not coached, but it is water.\n\nMarguerite",
  qs:[
   {q:"Why did the club's swim time change?",o:['The club asked for a later time',"The city gave the earlier slot to a children's programme",'The pool now closes at seven','There are fewer lanes available'],a:1,
@@ -209,7 +209,7 @@ var READ=[
   {o:['alternating weeks','losing the slot','swimming at nine','a locked door'],a:0,ev:'we will split into two groups and alternate weeks rather than squeeze eight people into a lane',ko:'한 레인에 여덟보다는 격주가 낫다는 흐름.'},
   {o:['the arrangement with the front desk','a refund','the extra lanes','the children\'s programme'],a:0,ev:'tell the front desk you are with the swim club and they will buzz you through',ko:'프런트에 말해두면 통과시켜 준다고 했어.'}]},
 
-{id:'r4',title:'Used Lens',ko:'중고 렌즈',min:10,from:'Message from Owen',
+{id:'r4',title:'Used Lens',ko:'중고 렌즈',min:11,from:'Message from Owen',
  body:"Hi Nabila,\n\nSorry for the slow reply — I was away for the long weekend.\n\nThe lens is still available. To be straight with you: the autofocus works, but the zoom ring has a slight grind at the wide end. It does not affect images and I have shot with it for two years, but I would rather you hear it from me than find it yourself. That is why I have it at three fifty instead of the four twenty they go for used.\n\nI am in Mount Pleasant and I can meet most evenings after six. The coffee place on Main at Eleventh has power outlets, so you can put it on a body and test it properly rather than looking at it in a parking lot. Bring a card if you have one — mine is full.\n\nCash or e-transfer both work. If you e-transfer, do it while we are sitting there, not in advance; I have had one go missing before.\n\nOne more thing: I also have the original hood and a filter that fits. I was going to sell them separately but you can have both with the lens if you take it this week.\n\nOwen",
  qs:[
   {q:'What is wrong with the lens?',o:['The autofocus does not work','The zoom ring grinds at the wide end','Images come out soft','The hood is missing'],a:1,
@@ -236,7 +236,7 @@ var READ=[
   {o:["while we're sitting there",'the night before','after I get home','in two parts'],a:0,ev:'do it while we are sitting there, not in advance',ko:'미리 보내지 말라고 했어.'},
   {o:['the hood and filter are included',"I'll pay four twenty",'you can sell them separately',"I'll come next month"],a:0,ev:'you can have both with the lens if you take it this week',ko:'이번 주에 가져가면 포함이야.'}]},
 
-{id:'r5',title:'Cat Sitting',ko:'고양이 돌봄',min:10,from:'Message from Reza',
+{id:'r5',title:'Cat Sitting',ko:'고양이 돌봄',min:11,from:'Message from Reza',
  body:"Hi Mina,\n\nThank you again for taking this on. I will be away from the third to the ninth.\n\nJuniper eats twice a day, half a tin in the morning and half at night, and the tins are in the cupboard above the kettle. She will tell you she has not been fed. She is lying. There is a note on the fridge with the amount so you do not have to take her word for it.\n\nThe litter is in the hall closet. Once a day is plenty.\n\nIf she will not sit still for her morning brushing, my neighbour Fatima on the second floor has done it before and does not mind being asked. Her number is on the fridge too.\n\nThe building door code changed last month: it is now 4417, not the old one. The buzzer still does not work, so do not rely on it.\n\nIf anything seems wrong, the clinic on Commercial is open until eight and they have her file. I would rather you called them than waited for me — I will be six hours behind.\n\nReza",
  qs:[
   {q:'How much does Juniper eat?',o:['One tin twice a day','Half a tin twice a day','Half a tin once a day','As much as she asks for'],a:1,
@@ -264,7 +264,7 @@ var READ=[
   {o:['call the clinic','message you','wait until the ninth','ask Fatima'],a:0,ev:'I would rather you called them than waited for me',ko:'기다리지 말고 병원에 전화하라고 했어.'},
   {o:['send you a photo','call every hour','leave a note on the fridge','change the code'],a:0,ev:'If anything seems wrong, the clinic on Commercial is open until eight',ko:'잘 있다는 걸 보여주는 자연스러운 방법.'}]},
 
-{id:'r6',title:'Shoot Changes',ko:'촬영 변경',min:10,from:'Message from Priya',
+{id:'r6',title:'Shoot Changes',ko:'촬영 변경',min:11,from:'Message from Priya',
  body:"Hi Lee,\n\nA few things have moved on our end, so I want to get them to you before you start planning.\n\nThe shoot is still the fourteenth, but we have lost the boardroom for the afternoon — a board meeting was booked over it. We can have it from eight until eleven thirty, and after that we are in the small meeting room on the third floor, which has one window and no table big enough for the product shots. If the product shots need the boardroom, they have to happen in the morning.\n\nSecond, our new operations lead starts that week and I would like her in the piece. She has not done this before and is nervous about it, so if there is a way to do her part seated and short, that would help.\n\nThird — and I am sorry about this — legal has asked that we not show the warehouse floor. Anything with pallets or racking is out. The loading bay is fine.\n\nBudget has not changed. If the split rooms mean an extra hour, tell me now and I will get it approved rather than discover it later.\n\nPriya",
  qs:[
   {q:'Why is the boardroom unavailable in the afternoon?',o:['It is being renovated','A board meeting was booked over it','The product shots take all morning','Legal has restricted it'],a:1,
@@ -495,30 +495,97 @@ var SPEAK=[
      'You found something odd in a parcel. Describe it to customer service.',
      'Describe a piece of equipment from your work to someone outside your field.']}
 ];
+/* ============ 실전 Writing (Task 1 · Task 2) ============ */
+var W1=[
+ {t:'Noisy Renovation',info:'The apartment next to yours has been under renovation for three weeks. The work starts before 7 a.m. and sometimes continues on weekends. You work from home, and the noise is affecting both your work and your sleep.',
+  to:'your building manager',bul:['describe the problem','explain how it is affecting you','suggest what the manager should do']},
+ {t:'Damaged Delivery',info:'You ordered a desk lamp from an online store. When the package arrived, the box was crushed and the lamp did not turn on. You have already tried to call the store, but nobody answered.',
+  to:'the store\'s customer service team',bul:['say what you ordered and when it arrived','describe the damage','explain what you would like the store to do']},
+ {t:'Thanking a Coworker',info:'Last month you had to be away from work for a week because of a family matter. A coworker covered your shifts and finished a report for you, even though this person was already busy.',
+  to:'your coworker',bul:['remind your coworker what he or she did for you','explain how it helped you','offer to do something in return']},
+ {t:'Cancelled Class',info:'You signed up and paid for an evening class at your local community centre. When you arrived for the second session, the room was dark and there was no notice. Later you learned the class had been cancelled for that week.',
+  to:'the director of the community centre',bul:['explain what happened','describe the inconvenience it caused you','suggest how the centre could prevent this in the future']},
+ {t:'A Friend Is Moving',info:'A friend from your home country has found a job in your city and will move there next month. Your friend has never visited the city and has asked you for advice.',
+  to:'your friend',bul:['recommend a neighbourhood to live in','give information about transportation and costs','offer to help during the first week']},
+ {t:'Schedule Change',info:'You have been working the same schedule for a year. Because of a change in your personal life, you now need to start and finish work one hour earlier on weekdays.',
+  to:'your supervisor',bul:['explain why you need the change','describe the new schedule you are asking for','explain how your work will still be completed']}
+];
+var W2=[
+ {t:'City Budget Survey',info:'Your city has extra money in this year\'s budget and is asking residents how it should be spent in your neighbourhood. The city has asked you to complete an opinion survey.',
+  a:'Build a new public library branch in the neighbourhood.',b:'Extend bus service so that buses run later at night.'},
+ {t:'Work Schedule Survey',info:'Your company is thinking about changing how employees work. Before making a decision, the management team has asked all staff to complete an opinion survey.',
+  a:'A four-day work week with longer hours each day.',b:'A five-day work week with flexible start times.'},
+ {t:'Apartment Space Survey',info:'Your apartment building has a large room on the ground floor that nobody uses. The building manager wants to turn it into something useful and has asked tenants to complete an opinion survey.',
+  a:'Turn the room into secure bicycle storage.',b:'Turn the room into a shared workspace with desks and Wi-Fi.'},
+ {t:'Community Centre Survey',info:'Your community centre has received funding to offer one new free program for adults. The director has asked local residents to complete an opinion survey.',
+  a:'Free English conversation classes.',b:'Free job-search workshops.'},
+ {t:'Neighbourhood Park Survey',info:'The city is going to improve a small park near your home. There is only enough space and money for one new feature, so the city has asked residents to complete an opinion survey.',
+  a:'An off-leash area for dogs.',b:'Garden plots that residents can rent to grow vegetables.'},
+ {t:'Staff Event Survey',info:'Your company holds one event for all employees every year. This year the organizing committee has two ideas that cost the same, and it has asked staff to complete an opinion survey.',
+  a:'A team dinner at a restaurant.',b:'A volunteer day at a local charity.'}
+];
+var W2ASK='Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.';
+
+/* ============ 변형 규칙 ============ */
+var MODS={
+ plain:{ic:'🎯',nm:'실전 그대로',ds:'오늘은 변형 없음. 실제 시험 조건 그대로, 제한시간을 끝까지 써.'},
+ ban:{ic:'🚫',nm:'금지어',ds:'good · very · nice · thing · really · a lot 을 쓰면 하나당 감점이야. 다른 말로 돌려 써.'},
+ invent:{ic:'🎲',nm:'지어내기',ds:'가짜 숫자 1개와 가짜 출처(설문·기사·사람 이름) 1개를 꼭 넣어. 지어낸 내용은 감점이 아니야.'},
+ switchW:{ic:'🗣',nm:'줄임말 전환 · 풀어쓰기',ds:'줄임말 0개로 써. I am · do not · cannot. Writing에서는 이게 규칙이야.'},
+ switchS:{ic:'🗣',nm:'줄임말 전환 · 줄여 말하기',ds:'줄임말을 3번 이상 써서 말해. I\'m · don\'t · it\'s. Speaking에서는 이게 자연스러워.'},
+ retake:{ic:'🔁',nm:'리테이크',ds:'한 번 말하고, 수치를 보고, 같은 문제를 다시 말해. 두 번째가 점수야.'},
+ nomemo:{ic:'🙈',nm:'노메모',ds:'메모 없이 듣기만 해. 대화 파트는 받아 적는 것보다 큰 그림을 잡는 게 먼저야.'},
+ hard:{ic:'⏱',nm:'하드모드',ds:'제한시간이 85%로 줄어.'},
+ reverse:{ic:'🔍',nm:'거꾸로',ds:'실전을 푼 다음, 같은 지문으로 한 번 더. 이번에는 정답을 먼저 보여줘. 너는 그 답의 근거 문장을 찾아 눌러.'}
+};
+var BAN=['good','very','nice','thing','things','really','a lot'];
+var TYPOS={bileve:'believe',beleive:'believe',belive:'believe',surbaey:'survey',servey:'survey',qulity:'quality',importent:'important',outsite:'outside',
+ helther:'healthier',becuase:'because',recieve:'receive',definately:'definitely',enviroment:'environment',goverment:'government',
+ seperate:'separate',tommorow:'tomorrow',tomorow:'tomorrow',untill:'until',wich:'which',thier:'their',freind:'friend',alot:'a lot',
+ neccessary:'necessary',accomodate:'accommodate',occured:'occurred',adress:'address',diffrent:'different',realy:'really',
+ restaurent:'restaurant',convinient:'convenient',oppurtunity:'opportunity',recomend:'recommend',apartement:'apartment',
+ excercise:'exercise',exersise:'exercise',noticable:'noticeable',wether:'whether',writting:'writing',comming:'coming'};
+function findTypos(t){
+  var out=[],seen={},ws=String(t||'').toLowerCase().match(/[a-z]+/g)||[];
+  ws.forEach(function(w){if(TYPOS[w]&&!seen[w]){seen[w]=1;out.push({w:w,fix:TYPOS[w]})}});
+  return out;
+}
+function countBan(t){
+  var s=String(t||'').toLowerCase(),out=[];
+  BAN.forEach(function(b){
+    var m=s.match(new RegExp('\\b'+b.replace(' ','\\s+')+'\\b','g'));
+    if(m)out.push({w:b,n:m.length});
+  });
+  return out;
+}
+
 var TYPES=[
  {id:'speak',ic:'🎤',nm:'1분 스피킹',df:3,mn:5,ds:'준비 30초, 말하기 60초. 마이크로 속도·무음까지 잰다.',ai:false},
  {id:'repair',ic:'🛠️',nm:'문장 수리소',df:2,mn:6,ds:'네가 실제로 틀렸던 문장 8개가 고장난 채로 온다.',ai:false},
  {id:'traphunt',ic:'🔍',nm:'함정 사냥',df:2,mn:6,ds:'답만으론 점수 없다. 근거 문장까지 짚어야 한다.',ai:false},
  {id:'listen',ic:'🎧',nm:'리스닝',df:3,mn:10,ds:'한 번만 듣는다. 찍은 문제엔 ⭐를 붙여야 한다.',ai:false},
- {id:'readp1',ic:'📨',nm:'리딩 Part 1',df:3,mn:10,ds:'실제 시험 형식 그대로. 드롭다운 6개 + 답장 빈칸 5개, 10분.',ai:false},
+ {id:'readp1',ic:'📨',nm:'리딩 Part 1',df:3,mn:10,ds:'실제 시험 형식 그대로. 드롭다운 6개 + 답장 빈칸 5개, 11분.',ai:false},
  {id:'speed',ic:'⚡',nm:'스피드 라운드',df:1,mn:5,ds:'질문 8개. 한 줄씩. 생각하지 말고 바로.',ai:false},
  {id:'roleplay',ic:'🥊',nm:'역할극',df:3,mn:8,ds:'변명하는 상대와 3라운드. 밀리면 진다.',ai:true},
  {id:'hottake',ic:'🔥',nm:'핫테이크',df:3,mn:5,ds:'도발적인 주장에 80단어로 반박하거나 편들어라.',ai:true},
- {id:'email',ic:'✉️',nm:'긴급 이메일',df:2,mn:8,ds:'상황 하나. 실제로 보낼 메일을 쓴다.',ai:true}
+ {id:'email',ic:'✉️',nm:'긴급 이메일',df:2,mn:8,ds:'상황 하나. 실제로 보낼 메일을 쓴다.',ai:true},
+ {id:'w1',ic:'📝',nm:'실전 Writing 1',df:3,mn:27,ds:'이메일. 150–200단어, 27분, 스펠체크 없음. 키 없이도 형식은 채점돼.',ai:false},
+ {id:'w2',ic:'📊',nm:'실전 Writing 2',df:3,mn:26,ds:'설문 응답. 둘 중 하나를 골라 이유를 쓴다. 150–200단어, 26분.',ai:false},
+ {id:'reflect',ic:'📝',nm:'한 줄 복기',df:1,mn:1,ds:'',ai:false,hide:true}
 ];
 
 /* ============ 상태 ============ */
 var KEY='celpip_arena_v1', AKEY='celpip_arena_key', MKEY='celpip_arena_model';
-var S={xp:SEED,bosses:{},runs:[]};
+var S={xp:SEED,bosses:{},runs:[],quest:null,reflects:[]};
 BOSSES.forEach(function(b){S.bosses[b.id]=b.hp});
 var apiKey='', model='';
 function load(){
   try{var v=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(v){S.xp=v.xp||SEED;S.runs=v.runs||[];BOSSES.forEach(function(b){S.bosses[b.id]=(v.bosses&&v.bosses[b.id]!=null)?v.bosses[b.id]:b.hp})}
+    if(v){S.xp=v.xp||SEED;S.runs=v.runs||[];S.quest=v.quest||null;S.reflects=v.reflects||[];BOSSES.forEach(function(b){S.bosses[b.id]=(v.bosses&&v.bosses[b.id]!=null)?v.bosses[b.id]:b.hp})}
   }catch(e){}
   try{apiKey=localStorage.getItem(AKEY)||'';model=localStorage.getItem(MKEY)||''}catch(e){}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({xp:S.xp,bosses:S.bosses,runs:S.runs.slice(-150)}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({xp:S.xp,bosses:S.bosses,runs:S.runs.slice(-150),quest:S.quest,reflects:(S.reflects||[]).slice(-60)}))}catch(e){}}
 function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function shift(k,n){var p=k.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 var TD=today();
@@ -534,6 +601,24 @@ function clbBand(pct){
   if(pct>=55)return{lo:5,hi:6};
   if(pct>=42)return{lo:4,hi:5};
   return{lo:3,hi:4};
+}
+/* Writing은 줄임말 금지, Speaking은 권장 — 정반대 규칙 */
+var CONTRA={"i'm":'I am',"you're":'you are',"we're":'we are',"they're":'they are',"it's":'it is',
+"that's":'that is',"there's":'there is',"here's":'here is',"what's":'what is',"who's":'who is',
+"he's":'he is',"she's":'she is',"let's":'let us',"don't":'do not',"doesn't":'does not',
+"didn't":'did not',"can't":'cannot',"won't":'will not',"shouldn't":'should not',
+"couldn't":'could not',"wouldn't":'would not',"mustn't":'must not',"isn't":'is not',
+"aren't":'are not',"wasn't":'was not',"weren't":'were not',"haven't":'have not',
+"hasn't":'has not',"hadn't":'had not',"i've":'I have',"we've":'we have',"they've":'they have',
+"you've":'you have',"i'd":'I would',"we'd":'we would',"they'd":'they would',"you'd":'you would',
+"i'll":'I will',"we'll":'we will',"they'll":'they will',"you'll":'you will',"it'll":'it will'};
+function findContra(t){
+  var s=String(t||'').replace(/[’ʼ]/g,"'"),out=[];
+  for(var k in CONTRA){
+    var m=s.match(new RegExp('\\b'+k+'\\b','gi'));
+    if(m)out.push({w:k,fix:CONTRA[k],n:m.length});
+  }
+  return out;
 }
 function bandTxt(c){return c?(c.lo===c.hi?('CLB '+c.lo):('CLB '+c.lo+'–'+c.hi)):'—'}
 function bandHtml(c,note){
@@ -600,7 +685,7 @@ function renderNb(){
   }).join('');
 }
 function renderTypes(){
-  $('types').innerHTML=TYPES.map(function(t){
+  $('types').innerHTML=TYPES.filter(function(t){return !t.hide}).map(function(t){
     return '<div class="type"><div class="ti">'+t.ic+'</div><div class="tn">'+esc(t.nm)+(t.ai?' <span class="pill">AI</span>':'')+'</div><div class="td">'+esc(t.ds)+'</div></div>'}).join('');
 }
 
@@ -614,16 +699,17 @@ function setHead(t){
 }
 function act(h){$('c-act').innerHTML=h}
 function idle(t){
-  clearInterval(tick);$('card').classList.remove('live');
-  var avail=TYPES.filter(function(x){return !x.ai||apiKey});
+  clearInterval(tick);$('card').classList.remove('live');$('card').classList.remove('wide');
+  QA=false;MOD=null;QOPT={};
+  var avail=TYPES.filter(function(x){return !x.hide&&(!x.ai||apiKey)});
   var last=S.runs.length?S.runs[S.runs.length-1].type:null;
   var pool=avail.filter(function(x){return x.id!==last}); if(!pool.length)pool=avail;
   setHead(t||one(pool));
   $('c-body').innerHTML='';$('c-res').innerHTML='';
-  var sel='<select id="pk"><option value="">🎲 아무거나</option>'+TYPES.map(function(x){
+  var sel='<select id="pk"><option value="">🎲 아무거나</option>'+TYPES.filter(function(x){return !x.hide}).map(function(x){
     return '<option value="'+x.id+'"'+(x.id===T.id?' selected':'')+(x.ai&&!apiKey?' disabled':'')+'>'+x.ic+' '+x.nm+(x.ai&&!apiKey?' (키 필요)':'')+'</option>'}).join('')+'</select>';
-  act('<button class="btn" id="go">시작</button><button class="btn2" id="re">🎲 다시 뽑기</button>'+sel);
-  $('go').onclick=start;
+  act('<button class="btn" id="go">시작</button><button class="btn2" id="re">🎲 다시 뽑기</button>'+sel+'<button class="btn2" id="qh">🗺️ 오늘의 퀘스트</button>');
+  $('go').onclick=start;$('qh').onclick=function(){home()};
   $('re').onclick=function(){idle(one(pool))};
   $('pk').onchange=function(){var v=this.value;idle(v?TYPES.filter(function(x){return x.id===v})[0]:null)};
 }
@@ -635,6 +721,7 @@ function start(){
   if(T.id==='listen')return buildListen();
   if(T.id==='readp1')return buildRead();
   if(T.id==='speed')return buildSpeed();
+  if(T.id==='w1'||T.id==='w2')return buildW();
   return buildWrite();
 }
 function timerUI(){
@@ -645,9 +732,19 @@ function timerUI(){
 
 /* --- 문장 수리소 --- */
 function buildRepair(){
-  var items=pickN(REPAIR,8);
-  C={kind:'repair',items:items};
-  $('c-body').innerHTML='<div class="scen">아래 8문장에 각각 <strong>오류가 하나씩</strong> 있어. 고친 문장을 한 줄에 하나씩 써.</div>'+
+  var n=(QA&&QOPT.n)||8,items;
+  if(QA&&QOPT.rush){
+    var dn=dayInfo(TD).dn,has={};
+    REPAIR.forEach(function(it){has[it[2]]=1});
+    var live=BOSSES.filter(function(b){return has[b.id]&&S.bosses[b.id]>0});
+    live=live.map(function(b,i){return{b:b,r:(i+dn)%live.length}}).sort(function(x,y){return (S.bosses[y.b.id]-S.bosses[x.b.id])||(x.r-y.r)}).slice(0,3).map(function(x){return x.b});
+    var ids=live.map(function(b){return b.id});
+    items=pickN(REPAIR.filter(function(it){return ids.indexOf(it[2])>=0}),n);
+    if(items.length<n)items=items.concat(pickN(REPAIR.filter(function(it){return items.indexOf(it)<0}),n-items.length));
+    C={kind:'repair',items:items,targets:live.map(function(b){return b.n})};
+  } else { items=pickN(REPAIR,n); C={kind:'repair',items:items}; }
+  $('c-body').innerHTML=(C.targets&&C.targets.length?'<div class="qlast"><span class="who">오늘의 타깃 보스</span>'+esc(C.targets.join(' · '))+'</div>':'')+
+    '<div class="scen">아래 '+items.length+'문장에 각각 <strong>오류가 하나씩</strong> 있어. 고친 문장을 한 줄에 하나씩 써.</div>'+
     '<ul class="items">'+items.map(function(i){return '<li>'+esc(i[0])+'</li>'}).join('')+'</ul>'+
     '<textarea id="ans" placeholder="1. ...&#10;2. ..."></textarea><div class="cnt" id="cnt">0 단어</div>';
   wire(); timerUI(); $('sub').onclick=gradeRepair;
@@ -667,9 +764,10 @@ function gradeRepair(){
     else{found[it[2]]=1;cors.push({wrong:mine||'(빈칸)',right:it[1],why:it[3]||'',boss:it[2]})}
   });
   var score=Math.round(hit/C.items.length*100);
-  finish(score,{verdict:hit+' / 8 정답.'+(hit>=7?' 거의 다 잡았어.':hit>=5?' 절반은 넘었어.':' 아래 교정을 소리 내서 한 번 읽어.'),
+  var N=C.items.length;
+  finish(score,{verdict:hit+' / '+N+' 정답.'+(hit>=N-1?' 거의 다 잡았어.':hit>=N*0.6?' 절반은 넘었어.':' 아래 교정을 소리 내서 한 번 읽어.'),
     corrections:cors,errorsFound:Object.keys(found),errorsAvoided:Object.keys(avoided),
-    next:cors.length?('다음 타깃: '+(BOSSES.filter(function(b){return b.id===cors[0].boss})[0]||{n:''}).n):'8개 전부 정답. 난이도를 올릴 때야.'},
+    next:cors.length?('다음 타깃: '+(BOSSES.filter(function(b){return b.id===cors[0].boss})[0]||{n:''}).n):N+'개 전부 정답.'},
     $('ans').value);
 }
 
@@ -707,9 +805,14 @@ function gradeTrap(){
 
 /* --- 리딩 Part 1 (실제 시험 형식) --- */
 function buildRead(){
-  var set=one(READ);
-  C={kind:'readp1',set:set,ans:[],left:set.min*60};
-  $('c-mt').textContent=TD+' · Reading Part 1 · 11문항 · '+set.min+'분 · 100 PT';
+  var set=(QA&&QOPT.idx!=null)?READ[QOPT.idx%READ.length]:one(READ);
+  if(MOD==='reverse')return buildReverse(set);
+  var lim=set.min*60;
+  if(MOD==='hard')lim=Math.round(lim*0.85);
+  var limTxt=Math.floor(lim/60)+'분'+(lim%60?' '+(lim%60)+'초':'');
+  C={kind:'readp1',set:set,ans:[],left:lim,limit:lim};
+  $('card').classList.add('wide');
+  $('c-mt').textContent=TD+' · Reading Part 1 · 11문항 · '+limTxt+' · 100 PT';
   var sel=function(i,o){
     return '<select class="dd" data-q="'+i+'"><option value="">—</option>'+
       o.map(function(x,k){return '<option value="'+k+'">'+esc(x)+'</option>'}).join('')+'</select>';
@@ -718,7 +821,7 @@ function buildRead(){
     var i=parseInt(n,10)-1;return '<span class="bl">'+n+'. '+sel(i,set.blanks[i-6].o)+'</span>';
   }).replace(/\n/g,'<br>');
   $('c-body').innerHTML=
-    '<div class="scen"><b>Reading Part 1 · Reading Correspondence.</b> 왼쪽 글을 읽고 오른쪽 1~6번을 드롭다운으로 고른 다음, 아래 답장의 빈칸 7~11번을 채워. <b>'+set.min+'분.</b> 실제 시험과 같은 형식이야.</div>'+
+    '<div class="scen"><b>Reading Part 1 · Reading Correspondence.</b> 왼쪽 글을 읽고 오른쪽 1~6번을 드롭다운으로 고른 다음, 아래 답장의 빈칸 7~11번을 채워. <b>'+limTxt+'.</b> '+(MOD==='hard'?'하드모드라 실제(11분)보다 짧아.':'실제 시험과 같은 형식이야.')+'</div>'+
     '<div class="rsplit"><div class="rpas"><div class="rphead">Read the following message.</div>'+
       '<div class="rpbody"><b>'+esc(set.from)+'</b><br><br>'+esc(set.body).replace(/\n/g,'<br>')+'</div></div>'+
     '<div class="rq"><div class="rqhead">Questions 1–6 — choose the best option.</div>'+
@@ -755,7 +858,7 @@ function gradeRead(){
     else cors.push({wrong:it.n+'. '+(mine===undefined?'(미선택)':it.o[mine]),right:it.o[it.a],
       why:(it.why?it.why+'  ▸ ':'')+'근거: "'+it.ev+'"',boss:'misc'});
   });
-  var total=set.min*60,secs=total-Math.max(0,C.left);
+  var total=C.limit||set.min*60,secs=total-Math.max(0,C.left);
   var score=Math.round(hit/all.length*100);
   var v=hit+' / 11 정답 (이해 '+part1+'/6 · 빈칸 '+part2+'/5) · '+fmt(secs)+' 사용.';
   if(blank)v+=' 미선택 '+blank+'개.';
@@ -765,6 +868,7 @@ function gradeRead(){
   if(!blank){bonus+=10;bn.push('완주 +10')}
   if(secs>=total*0.6){bonus+=15;bn.push('시간 완주 +15')}
   if(secs>=total*0.6&&hit>=9){bonus+=25;bn.push('재검토 +25')}
+  if(MOD==='hard'&&!blank&&hit>=8){bonus+=15;bn.push('하드모드 +15')}
   finish(score,{verdict:v,corrections:cors,errorsFound:[],errorsAvoided:[],
     bonus:bonus,bonusNote:bn.join(' · '),
     clb:clbBand(score),clbNote:'Reading '+hit+'/11',
@@ -788,7 +892,7 @@ function renderSeg(){
   for(var k=0;k<i;k++)done+='<div class="segdone">✓ 세그먼트 '+(k+1)+' · '+set.segs[k].qs.length+'문항 완료</div>';
   $('c-body').innerHTML=done+
     (i===0?'<div class="scen"><strong>'+esc(set.title)+' · '+esc(set.ko)+'</strong> — 주민 Nadia와 건물 매니저 Greg의 대화야.<br><br>'+
-      '<b>규칙 하나.</b> 한 번만 듣는다. 재생이 끝나면 플레이어가 사라지고 문제가 나와. 메모는 해도 돼.<br>'+
+      '<b>규칙 하나.</b> 한 번만 듣는다. 재생이 끝나면 플레이어가 사라지고 문제가 나와. '+(MOD==='nomemo'?'<b>오늘은 메모 금지야. 펜을 내려놔.</b>':'메모는 해도 돼.')+'<br>'+
       '<b>규칙 둘.</b> 확신이 없으면 <b>⭐ 찍었어</b>를 눌러. 안 누르면 운으로 맞은 게 실력으로 기록돼.</div>':'')+
     '<div class="seghead">세그먼트 '+(i+1)+' / '+n+'<span>'+fmt(s.sec)+'</span></div>'+
     '<div id="player"><audio id="au" controls preload="auto" src="'+esc(s.src)+'"></audio>'+
@@ -812,7 +916,8 @@ function showQs(){
     return '<div class="qb" data-q="'+gi+'"><div class="qn">Q'+(gi+1)+'</div><p class="qt">'+esc(q.q)+'</p>'+
       '<ul class="opts">'+q.o.map(function(o,oi){return '<li><button data-i="'+oi+'">'+esc(o)+'</button></li>'}).join('')+'</ul>'+
       '<button class="star" data-s="'+gi+'">⭐ 찍었어</button></div>';
-  }).join('')+'<div class="row"><button class="btn" id="nextseg">'+(last?'제출 · 채점':'다음 세그먼트')+'</button></div>';
+  }).join('')+((last&&MOD==='nomemo')?'<div class="chk"><label><input type="checkbox" id="nmk"><span>세 세그먼트 전부 메모 없이 들었어</span></label></div>':'')+
+    '<div class="row"><button class="btn" id="nextseg">'+(last?'제출 · 채점':'다음 세그먼트')+'</button></div>';
   [].forEach.call($('qs').querySelectorAll('.qb'),function(b){
     var gi=+b.getAttribute('data-q');
     [].forEach.call(b.querySelectorAll('.opts button'),function(btn){
@@ -848,7 +953,9 @@ function gradeListen(){
   if(guess===0)v+=' 찍은 게 하나도 없다고 했어 — 사실이면 아주 좋은 신호야.';
   else if(sure>0&&sureHit/sure>=0.85&&guessHit/guess<0.5)v+=' 9월 리딩과 똑같은 모양이야 — 아는 건 다 맞히고 찍으면 떨어져. 실력이 아니라 근거 없이 고르는 습관이 문제야.';
   else if(guessHit/Math.max(1,guess)>=0.7)v+=' 찍었다는 것치고 많이 맞았어. 사실은 들린 건데 확신을 못 한 걸 수도 있어.';
+  var nmB=(MOD==='nomemo'&&$('nmk')&&$('nmk').checked)?10:0;
   finish(score,{verdict:v,corrections:cors,errorsFound:[],errorsAvoided:[],
+    bonus:nmB,bonusNote:nmB?'노메모 +10':'',
     clb:clbBand(Math.round(hit/all.length*100)),clbNote:'Listening '+hit+'/'+all.length,
     next:guess>0?'찍은 문제의 근거 문장을 스크립트에서 찾아 소리 내서 한 번 읽어.':'다음엔 메모 없이 해봐.'},
     all.map(function(it){return 'Q'+(it.i+1)+': '+(it.q.o[C.ans[it.i]]||'-')+(C.star[it.i]?' ⭐':'')}).join('\n'));
@@ -904,9 +1011,10 @@ function gradeSpeed(){
   var secs=Math.round((Date.now()-t0)/1000);
   var lines=($('ans').value||'').split('\n').map(function(s){return s.replace(/^\s*\d+[.)]\s*/,'').trim()}).filter(Boolean);
   var done=Math.min(8,lines.length);
-  var fast=secs<=240, score=Math.round(done/8*70)+(fast?30:Math.max(0,30-Math.round((secs-240)/10)));
+  var lim=MOD==='hard'?204:240;
+  var fast=secs<=lim, score=Math.round(done/8*70)+(fast?30:Math.max(0,30-Math.round((secs-lim)/10)));
   var cors=C.set.q.map(function(q,i){return {wrong:lines[i]||'(빈칸)',right:C.set.m[i],why:q,boss:'misc'}}).slice(0,8);
-  finish(Math.min(100,score),{verdict:done+'/8 작성 · '+fmt(secs)+'. '+(fast?'속도 좋아.':'4분 안쪽을 목표로.'),
+  finish(Math.min(100,score),{verdict:done+'/8 작성 · '+fmt(secs)+'. '+(fast?'속도 좋아.':fmt(lim)+' 안쪽을 목표로.'),
     corrections:cors,errorsFound:[],errorsAvoided:[],
     next:'모범답안과 비교해서 네 문장이 더 짧거나 시제가 틀린 곳만 표시해둬.'},$('ans').value);
 }
@@ -959,7 +1067,8 @@ function wire(){
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var sp={rec:null,stream:null,ac:null,raf:0,committed:'',sess:'',interim:'',gaps:[],speaking:false,silStart:0,start:0,mr:null,chunks:[],url:''};
 function buildSpeak(){
-  var t=one(SPEAK),p=one(t.p);
+  var t=(QA&&QOPT.ti!=null)?SPEAK[QOPT.ti%SPEAK.length]:one(SPEAK);
+  var p=(QA&&QOPT.pi!=null)?t.p[QOPT.pi%t.p.length]:one(t.p);
   C={kind:'speak',t:t,p:p};
   $('c-mt').textContent=TD+' · Task '+t.n+' · '+t.sec+'초 · 100 PT';
   $('c-body').innerHTML='<div class="scen"><strong>Task '+t.n+' · '+esc(t.ko)+'</strong> — '+esc(t.tip)+'</div>'+
@@ -974,6 +1083,7 @@ function buildSpeak(){
   act('<button class="btn" id="pr">준비 30초</button><button class="btn2" id="sk">바로 말하기</button>');
   $('pr').onclick=function(){prep(30)}; $('sk').onclick=speak;
 }
+function recLab(){return (C&&C.take===2)?'2차 녹음':((C&&C.first)?'1차 녹음':'내 녹음 다시 듣기')}
 function prep(n){
   var left=n;clearInterval(tick);
   $('ph').textContent='준비 — 무슨 말을 할지만 정해';$('bt').className='bigt prep';$('bt').textContent=fmt(left);$('rg').style.width='100%';
@@ -998,7 +1108,7 @@ function speak(){
         try{
           sp.url=URL.createObjectURL(new Blob(sp.chunks,{type:sp.chunks[0].type||'audio/webm'}));
           var slot=$('rec-slot');
-          if(slot)slot.innerHTML='<div class="hlab">내 녹음 다시 듣기</div><audio class="rv" controls src="'+sp.url+'"></audio>'+
+          if(slot)slot.innerHTML='<div class="hlab">'+recLab()+'</div><audio class="rv" controls src="'+sp.url+'"></audio>'+
             '<p class="hd" style="margin-top:5px">침묵이 어디서 났는지는 숫자보다 귀로 듣는 게 빨라.</p>';
         }catch(e){}
       };
@@ -1024,7 +1134,7 @@ function speak(){
     $('c-res').innerHTML='<div class="warn">'+(err&&err.name==='NotAllowedError'
       ?'마이크 권한이 거부됐어. 주소창 왼쪽 자물쇠 → 마이크 → <b>허용</b> → 새로고침.'
       :'마이크를 열 수 없어 ('+esc(err&&err.name||'')+').')+'</div>';
-    act('<button class="btn2" id="rt">다시</button>');$('rt').onclick=function(){idle(T)};
+    act('<button class="btn2" id="rt">다시</button>');$('rt').onclick=function(){if(QA)startStep(QI);else idle(T)};
   });
   clearInterval(tick);
   tick=setInterval(function(){left--;$('bt').textContent=fmt(Math.max(0,left));$('rg').style.width=(left/N*100)+'%';
@@ -1069,6 +1179,34 @@ function stopSpeak(){
   C.metrics={words:words,wpm:wpm,qpct:qpct,longest:longest,secs:secs};
   C.text=text;
   if(!words){finish(20,{verdict:'받아쓰기가 안 잡혔어. 마이크 입력과 브라우저를 확인해줘.',corrections:[],errorsFound:[],errorsAvoided:[]},'',C.metrics);return}
+  if(MOD==='retake'&&!C.first){
+    C.first={metrics:C.metrics,text:text};
+    var fx=qpct>20?'무음 '+qpct+'% — 막히면 멈추지 말고 some kind of ___ 로 넘어가.':
+      (wpm<110?'속도 '+wpm+' wpm — 같은 내용을 조금 더 빨리. 새 내용은 넣지 마.':
+      (longest>2?'최장 침묵 '+longest+'초 — 그 자리에서 뭐라고 할지 지금 정해.':'수치는 다 됐어. 이번에는 이유에 구체적인 예 하나만 더 붙여.'));
+    $('c-res').innerHTML='<div class="res"><div class="hlab">1차 — 아직 점수 아니야</div>'+
+      '<div class="cmp"><div><span>단어</span><b>'+words+'</b></div><div><span>속도</span><b>'+wpm+' wpm</b></div><div><span>무음</span><b>'+qpct+'%</b></div><div><span>최장 침묵</span><b>'+longest+'초</b></div></div>'+
+      '<div class="warn"><b>2차에서 고칠 것 하나</b> — '+esc(fx)+'</div><div id="rec-slot"></div></div>';
+    act('<button class="btn" id="rt2">같은 문제 다시 말하기</button>');
+    $('rt2').onclick=function(){
+      var s1=$('rec-slot');if(s1)s1.id='rec1';
+      C.first.url=sp.url;sp.url='';C.take=2;
+      $('v-w').textContent='—';['v-s','v-q','v-l'].forEach(function(id){$(id).textContent='—';$(id).className=''});
+      $('stg').scrollIntoView({block:'center',behavior:'smooth'});
+      speak();
+    };
+    return;
+  }
+  if(MOD==='retake'&&C.first){
+    var f=C.first.metrics;
+    var st3=function(better,worse,inTarget){return better?['ok','좋아짐']:(inTarget?['ok','목표 안']:(worse?['no','나빠짐']:['no','그대로']))};
+    var r1=st3(wpm>f.wpm,wpm<f.wpm,wpm>=110),r2=st3(qpct<f.qpct,qpct>f.qpct,qpct<=20),r3=st3(longest<f.longest,longest>f.longest,longest<=2);
+    var nu=[r1,r2,r3].filter(function(x){return x[0]==='ok'}).length;
+    var cell=function(l,a,b,r){return '<div><span>'+l+'</span><b>'+a+' → '+b+'</b>'+(r?'<i class="'+r[0]+'">'+r[1]+'</i>':'')+'</div>'};
+    C.modR={bonus:nu>=2?20:0,note:nu>=2?'리테이크 +20':'',
+      html:'<div class="hlab" style="margin-top:14px">🔁 1차 → 2차</div><div class="cmp">'+cell('단어',f.words,words,null)+cell('속도',f.wpm,wpm+' wpm',r1)+cell('무음',f.qpct+'%',qpct+'%',r2)+cell('최장 침묵',f.longest+'초',longest+'초',r3)+'</div>'+
+        '<div class="'+(nu>=2?'oknote':'warn')+'">'+(nu>=2?'속도·무음·침묵 3개 중 '+nu+'개가 좋아졌거나 목표 안이야. 실전에서는 한 번뿐이니까, 이 2차의 느낌을 기억해.':'3개 중 '+nu+'개만 됐어. 2차는 새 내용을 넣는 판이 아니야. 같은 내용을 더 매끄럽게 말하는 데만 써.')+'</div>'};
+  }
   if(apiKey)gradeAI();
   else{
     var base=Math.round(Math.min(45,words/ (C.t.sec/60) /110*45) + (qpct<=20?30:qpct<=30?20:8) + (longest<=2?25:longest<=2.5?15:5));
@@ -1078,6 +1216,209 @@ function stopSpeak(){
       corrections:[],errorsFound:fo,errorsAvoided:av,
       next:qpct>20?'무음부터 줄이자 — 막히면 some kind of ___ 로 넘어가.':(wpm<110?'이제 속도야. 같은 내용을 더 빨리.':'좋아. 문법 채점을 받아보자.')},text,C.metrics);
   }
+}
+
+/* --- 실전 Writing Task 1 · 2 (기계 채점 + 키 있으면 AI) --- */
+function buildW(){
+  var k=T.id,bank=k==='w1'?W1:W2;
+  var it=(QA&&QOPT.idx!=null)?bank[QOPT.idx%bank.length]:one(bank);
+  var lim=(k==='w1'?27:26)*60;
+  C={kind:k,it:it,left:lim,limit:lim};
+  $('card').classList.add('wide');
+  $('c-mt').textContent=TD+' · Writing Task '+(k==='w1'?'1 · 이메일':'2 · 설문 응답')+' · 150–200단어 · '+(lim/60)+'분';
+  var right;
+  if(k==='w1')right='<div class="wask">Write an email to '+esc(it.to)+' in about 150–200 words. Your email should do the following things:</div>'+
+    '<ul class="wbul">'+it.bul.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>';
+  else right='<div class="wask">'+esc(W2ASK)+'</div>'+
+    '<div class="wopt"><b>Option A:</b> '+esc(it.a)+'</div><div class="wopt"><b>Option B:</b> '+esc(it.b)+'</div>';
+  $('c-body').innerHTML=
+    '<div class="rsplit"><div class="rpas"><div class="rphead">Read the following information.</div>'+
+      '<div class="rpbody"><b>'+esc(it.t)+'</b><br><br>'+esc(it.info)+'</div>'+
+      '<p class="note" style="margin-top:16px">실제 시험처럼 <b>스펠체크가 꺼져 있어.</b> 마지막 3분은 내용 말고 단어만 훑어.</p></div>'+
+    '<div class="rq">'+right+
+      '<textarea id="ans" class="wta" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>'+
+      '<div class="cnt" id="cnt">0 / 150–200 단어</div></div></div>';
+  var ta=$('ans');
+  ta.addEventListener('input',function(){
+    var w=ta.value.trim(),n=w?w.split(/\s+/).length:0,c=$('cnt');
+    if(c){c.textContent=n+' / 150–200 단어';c.className='cnt'+(n>=150&&n<=200?' in':'')}
+  });
+  ta.focus();
+  act('<button class="btn" id="sub">다 썼어</button><span class="tmr" id="tm">'+fmt(C.left)+'</span>');
+  clearInterval(tick);
+  tick=setInterval(function(){
+    C.left--;var e=$('tm');if(!e){clearInterval(tick);return}
+    e.textContent=fmt(Math.max(0,C.left));
+    if(C.left<=180)e.style.animation='pulse 1s infinite';
+    if(C.left<=0){clearInterval(tick);preCheckW()}
+  },1000);
+  $('sub').onclick=preCheckW;
+}
+function preCheckW(){
+  clearInterval(tick);
+  if($('pre'))return;
+  C.secs=C.limit-Math.max(0,C.left);
+  $('ans').readOnly=true;
+  var items=C.kind==='w1'?C.it.bul.map(function(b){return b+' — 썼어'}):
+    ['첫 문장에서 어느 쪽인지 밝혔어','이유를 2개 이상 썼어','구체적인 예시나 숫자를 1개 이상 넣었어'];
+  $('c-body').insertAdjacentHTML('beforeend',
+    '<div class="scen" id="pre"><b>채점 전 30초.</b> 네 글을 위에서 다시 읽고, 실제로 쓴 것만 체크해.'+
+    '<div class="chk">'+items.map(function(x,i){return '<label><input type="checkbox" data-c="'+i+'"><span>'+esc(x)+'</span></label>'}).join('')+'</div></div>');
+  act('<button class="btn" id="gr">채점</button>');
+  $('gr').onclick=gradeW;
+  $('pre').scrollIntoView({block:'center',behavior:'smooth'});
+}
+function mechWrite(text,k,secs,limit,checks){
+  var w=text.trim()?text.trim().split(/\s+/).length:0,low=text.toLowerCase(),rows=[],note;
+  var p=(w>=150&&w<=200)?30:((w>=120&&w<150)||(w>200&&w<=230))?20:(w>=90&&w<120)?10:0;
+  rows.push(['분량',p,30,w+'단어 — '+(w<150?('150까지 '+(150-w)+'단어 모자라. 지어낸 예시 하나면 채워져.'):w>200?'200을 넘겼어. 넘친 분량은 점수가 안 돼.':'150–200 안이야.')]);
+  var tp=secs>=limit*0.6?10:0;
+  rows.push(['시간 사용',tp,10,fmt(secs)+' / '+fmt(limit)+(tp?'':' — 남은 시간은 철자 검사에 써.')]);
+  var seq=(low.match(/\b(first|second|third|finally|another reason|also|in addition|furthermore|moreover)\b/g)||[]).length,sp,miss=[];
+  if(k==='w1'){
+    var gr=/^\s*(dear|hi|hello|to whom)/i.test(text),cl=/(regards|sincerely|best wishes|yours truly|thank you)/i.test(text.slice(-90));
+    sp=(gr?6:0)+(cl?6:0)+(seq>=2?8:seq===1?4:0);
+    if(!gr)miss.push('인사(Dear …)');if(!cl)miss.push('맺음(Regards,)');if(seq<2)miss.push('순서 신호(First / Second / Finally)');
+  }else{
+    var op=/(in my opinion|i would rather|i prefer|i believe|i think|i would choose)/i.test(text),en=/(in conclusion|for these reasons|that is why|to sum up|overall)/i.test(text);
+    sp=(op?6:0)+(seq>=2?8:seq===1?4:0)+(en?6:0);
+    if(!op)miss.push('입장 문장(In my opinion, …)');if(seq<2)miss.push('순서 신호(First / Another reason is that)');if(!en)miss.push('맺음(For these reasons, …)');
+  }
+  rows.push(['구조 신호',sp,20,miss.length?('빠진 것: '+miss.join(' · ')):'인사·순서·맺음이 다 있어.']);
+  var cn=checks.filter(Boolean).length;
+  rows.push(['요구사항 (네가 체크한 것)',cn*5,15,cn+' / 3'+(cn<3?' — 하나라도 빠지면 과제 충족 점수가 깎여.':'')]);
+  var con=findContra(text);
+  rows.push(['줄임말',con.length?0:10,10,con.length?con.map(function(c){return c.w+' → '+c.fix}).join(' · '):'0개']);
+  var ty=findTypos(text);
+  rows.push(['단골 오타',Math.max(0,15-ty.length*5),15,ty.length?ty.map(function(c){return c.w+' → '+c.fix}).join(' · '):'0개 (네 단골 오타 목록 기준이야. 전체 철자 검사는 아니야.)']);
+  var score=rows.reduce(function(a,r){return a+r[1]},0);
+  return {score:score,rows:rows,words:w};
+}
+function mechHtml(m){
+  return '<div class="hlab" style="margin-top:14px">기계 채점 — 형식만 본 거야. 문장의 질은 안 봐.</div><div class="mech">'+m.rows.map(function(r){
+    return '<div class="mrow"><span class="mrl">'+esc(r[0])+'</span><span class="mrp'+(r[1]===0?' zero':'')+'">'+r[1]+' / '+r[2]+'</span><span class="mrn">'+esc(r[3])+'</span></div>';
+  }).join('')+'</div>';
+}
+function gradeW(){
+  var text=$('ans').value||'',checks=[];
+  [].forEach.call($('pre').querySelectorAll('input'),function(c){checks.push(c.checked)});
+  var m=mechWrite(text,C.kind,C.secs,C.limit,checks);
+  C.mech=m;
+  if(apiKey)return gradeAI();
+  var low=m.rows.slice().sort(function(a,b){return (a[1]/a[2])-(b[1]/b[2])})[0];
+  finish(m.score,{verdict:m.words+'단어 · '+fmt(C.secs)+' 사용. 제일 약한 칸 — '+low[0]+'.',
+    corrections:[],errorsFound:[],errorsAvoided:[],mech:m,
+    next:m.words<150?'분량부터. 이유마다 지어낸 예시를 한 문장씩 붙여.':(low[1]<low[2]?('이 칸부터 채워 — '+low[0]+'.'):'형식은 다 됐어. 설정에 API 키를 넣으면 문장까지 채점돼.')},text);
+}
+
+/* --- 리딩 거꾸로: 정답을 보고 근거 문장 찾기 --- */
+function splitSents(body){
+  var out=[];
+  body.split(/\n+/).forEach(function(par,pi){
+    var toks=par.split(/\s+/),cur=[];
+    toks.forEach(function(w,i){
+      if(!w)return;cur.push(w);
+      var nx=toks[i+1]||'';
+      var end=/[.!?]["')\]]*$/.test(w)&&!/^(mr|mrs|ms|dr|st|no|vs|e\.g|i\.e)\.$/i.test(w);
+      if(end&&(!nx||/^["'(\[]?[A-Z0-9]/.test(nx))){out.push({t:cur.join(' '),p:pi});cur=[]}
+    });
+    if(cur.length)out.push({t:cur.join(' '),p:pi});
+  });
+  return out;
+}
+function evHit(sent,ev){
+  var nz=function(x){return String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(function(w){return w.length>2})};
+  var sw=nz(sent),ew=nz(ev);
+  if(!sw.length||!ew.length)return false;
+  var a=ew.filter(function(w){return sw.indexOf(w)>=0}).length/ew.length;
+  var b=sw.filter(function(w){return ew.indexOf(w)>=0}).length/sw.length;
+  return a>=0.6||(b>=0.75&&sw.length>=3);
+}
+function buildReverse(set){
+  C={kind:'reverse',set:set,qi:0,hits:0,miss:[],sents:splitSents(set.body),lock:false};
+  $('card').classList.add('wide');
+  $('c-mt').textContent=TD+' · Reading 거꾸로 · '+set.title+' · 6문항';
+  var html='',lastP=-1;
+  C.sents.forEach(function(s,i){
+    if(s.p!==lastP){html+=(lastP>=0?'</p>':'')+'<p class="rvp">';lastP=s.p}
+    html+='<span class="sent" data-i="'+i+'">'+esc(s.t)+'</span> ';
+  });
+  html+='</p>';
+  $('c-body').innerHTML=
+    '<div class="rsplit"><div class="rpas"><div class="rphead">문장을 눌러서 고른다</div>'+
+      '<div class="rpbody" id="rvb"><b>'+esc(set.from)+'</b>'+html+'</div></div>'+
+    '<div class="rq" id="rvq"></div></div>';
+  [].forEach.call($('rvb').querySelectorAll('.sent'),function(el){
+    el.onclick=function(){
+      if(C.lock)return;C.lock=true;$('rvb').classList.add('lock');
+      var q=C.set.qs[C.qi],ok=evHit(C.sents[+el.getAttribute('data-i')].t,q.ev);
+      if(ok){C.hits++;el.classList.add('ok')}
+      else{
+        el.classList.add('no');C.miss.push({q:q,mine:C.sents[+el.getAttribute('data-i')].t});
+        [].forEach.call($('rvb').querySelectorAll('.sent'),function(x){if(evHit(C.sents[+x.getAttribute('data-i')].t,q.ev))x.classList.add('ans')});
+      }
+      var last=C.qi>=C.set.qs.length-1;
+      $('rvf').innerHTML='<div class="'+(ok?'oknote':'warn')+'">'+(ok?'<b>맞아.</b> 그 문장이 근거야.':'<b>그 문장이 아니야.</b> 금색으로 칠한 문장이 근거야.')+
+        (q.why?'<br>'+esc(q.why):'')+'</div><div class="row"><button class="btn" id="rvn">'+(last?'결과 보기':'다음 문제')+'</button></div>';
+      $('rvn').onclick=function(){if(last)return gradeReverse();C.qi++;showRevQ()};
+      var a=$('rvb').querySelector('.sent.ans')||el;a.scrollIntoView({block:'nearest',behavior:'smooth'});
+    };
+  });
+  showRevQ();
+  act('<span class="tmr" id="tm">0:00</span>');
+  clearInterval(tick);
+  tick=setInterval(function(){var e=$('tm');if(!e){clearInterval(tick);return}e.textContent=fmt((Date.now()-t0)/1000)},1000);
+}
+function showRevQ(){
+  var q=C.set.qs[C.qi];C.lock=false;
+  var b=$('rvb');b.classList.remove('lock');
+  [].forEach.call(b.querySelectorAll('.sent'),function(x){x.className='sent'});
+  $('rvq').innerHTML='<div class="rqhead">문제 '+(C.qi+1)+' / '+C.set.qs.length+'</div>'+
+    '<p class="qt">'+esc(q.q)+'</p>'+
+    '<div class="revans"><span class="who">정답</span>'+esc(q.o[q.a])+'</div>'+
+    '<p class="cds" style="margin-top:12px">왼쪽 글에서 <b>이 답의 근거가 되는 문장</b>을 눌러. 한 번만 누를 수 있어.</p>'+
+    '<div id="rvf"></div>';
+}
+function gradeReverse(){
+  clearInterval(tick);
+  var n=C.set.qs.length,score=Math.round(C.hits/n*100);
+  finish(score,{verdict:'근거 문장 '+C.hits+' / '+n+'.'+(C.hits>=5?' 근거를 짚는 눈은 있어. 실전에서 답을 고르기 전에 이걸 1초만 해.':' 답을 알아도 근거를 못 짚으면, 실전에서는 그럴듯한 오답에 끌려가.'),
+    corrections:C.miss.map(function(m){return {wrong:m.mine,right:m.q.ev,why:m.q.q+' → '+m.q.o[m.q.a],boss:'misc'}}),
+    errorsFound:[],errorsAvoided:[],
+    next:'다음 리딩에서, 답을 고르기 전에 근거 문장에 손가락을 먼저 올려.'},
+    '근거 문장 '+C.hits+' / '+n);
+}
+
+/* --- 변형 규칙 채점 --- */
+function modEval(kind,text){
+  var r={bonus:0,note:'',html:''};
+  var isW=(kind==='w1'||kind==='w2'||kind==='email'||kind==='hot'),isS=kind==='speak';
+  if(!MOD||!(isW||isS))return r;
+  if(MOD==='ban'){
+    var b=countBan(text),n=b.reduce(function(a,x){return a+x.n},0);
+    if(!n){r.bonus=15;r.note='금지어 0개 +15';r.html='<div class="oknote">🚫 금지어를 하나도 안 썼어.</div>'}
+    else{r.bonus=-Math.min(20,n*5);r.note='금지어 '+n+'회 '+r.bonus;
+      r.html='<div class="warn"><b>🚫 금지어 '+n+'회</b> — '+b.map(function(x){return esc(x.w)+' ×'+x.n}).join(' · ')+
+        '<br>good → helpful · reliable · affordable / very → 빼거나 extremely / thing → issue · option · feature</div>'}
+  }
+  if(MOD==='invent'&&isW){
+    var num=/\d/.test(text)||/\b(percent|half|hundred|thousand|million|dozen)\b/i.test(text);
+    var src=/(survey|study|report|research|according to|article|news|poll|statistics)/i.test(text)||/[a-z,;] [A-Z][a-z]+ [A-Z][a-z]+/.test(text);
+    if(num&&src){r.bonus=20;r.note='지어내기 +20';r.html='<div class="oknote">🎲 숫자와 출처를 다 넣었어. 실전에서도 똑같이 지어내면 돼.</div>'}
+    else r.html='<div class="warn"><b>🎲 지어내기 미완</b> — '+(num?'':'숫자가 없어. ')+(src?'':'출처(설문·기사·사람 이름)가 없어. ')+
+      '<br>예: According to a survey by my building, 70% of tenants…</div>';
+  }
+  if(MOD==='switch'){
+    var c=findContra(text),cn=c.reduce(function(a,x){return a+x.n},0);
+    if(isW){
+      if(!cn){r.bonus=15;r.note='풀어쓰기 +15'}
+      else{r.bonus=-Math.min(20,c.length*5);r.note='줄임말 '+c.length+'종 '+r.bonus}
+    }else{
+      if(cn>=3){r.bonus=15;r.note='줄여 말하기 +15';r.html='<div class="oknote">🗣 줄임말 '+cn+'번. 말할 때는 이게 자연스러워.</div>'}
+      else r.html='<div class="warn"><b>🗣 줄임말 '+cn+'번</b> — 3번이 목표였어. I am 대신 I\'m, do not 대신 don\'t 로 말해.</div>';
+    }
+  }
+  return r;
 }
 
 /* ============ AI 채점 ============ */
@@ -1096,8 +1437,16 @@ function gradeAI(){
     ans=C.text;
     extra='\n\nThis is an automatic speech-to-text transcript, so some words are misheard — judge grammar and content, ignore obvious transcription noise. MEASURED: '+C.metrics.words+' words in '+C.metrics.secs+'s = '+C.metrics.wpm+' wpm; silence '+C.metrics.qpct+'%; longest pause '+C.metrics.longest+'s. CLB 7 needs roughly 110+ wpm and under 20% silence. Factor these into the score.';
   }
+  else if(C.kind==='w1'||C.kind==='w2'){
+    task=C.kind==='w1'
+      ?'CELPIP Writing Task 1 (email, 150-200 words, 27 minutes). Situation: '+C.it.info+' She must write an email to '+C.it.to+' that does all of these: '+C.it.bul.join('; ')+'.'
+      :'CELPIP Writing Task 2 (responding to survey questions, 150-200 words, 26 minutes). Situation: '+C.it.info+' Option A: '+C.it.a+' Option B: '+C.it.b+' She must choose ONE option and explain her reasons.';
+    ans=$('ans').value;
+    extra='\n\nMEASURED: '+C.mech.words+' words, '+fmt(C.secs)+' used. Spell-check was off, as in the real test, so list real spelling mistakes as corrections with boss "spell".';
+  }
   var rub='"rubric": {"content": 0-12, "vocabulary": 0-12, "readability": 0-12, "task": 0-12} — the four official CELPIP Writing criteria (Content/Coherence, Vocabulary, Readability, Task Fulfillment). 12 = CELPIP 12. Grade each independently and say in "rubricNote" one Korean sentence naming the LOWEST one and why,\n"rubricNote": that sentence,\n';
-  var prompt='You are grading English for a Korean learner preparing for CELPIP. She is around CELPIP 4-5 and aiming for 7. Be accurate and specific, never flattering, and write all Korean naturally.\n\nTASK: '+task+extra+'\n\nHER ANSWER:\n"""\n'+String(ans).slice(0,4000)+'\n"""\n\nHer recurring error bosses (use these exact ids): '+bossList+'\n\nReturn ONLY a JSON object, no markdown fence:\n{"score": integer 0-100 (a complete, understandable answer earns 55-75 even with errors; 85+ only if nearly clean),\n'+rub+'"verdict": one direct Korean sentence naming the single most important issue,\n"corrections": up to 6 objects {"wrong": exact wrong text, "right": fixed version, "why": short Korean reason, "boss": one boss id or "misc"},\n"errorsFound": array of boss ids that actually appeared,\n"errorsAvoided": array of boss ids that had a clear chance to appear but she got right,\n"win": one short Korean sentence on what she did well,\n"next": one short Korean sentence - the single thing to fix next time}';
+  var inv='\n\nIMPORTANT GRADING RULES:\n- Invented detail is allowed and expected in CELPIP Writing. Names, places, statistics, surveys and news items may be made up. NEVER mark a detail wrong for being untrue or unverifiable, and never ask for a real source. If her answer is thin or short, the fix is to invent a concrete example or figure, and "next" should say so.\n- In WRITING, contractions (I\'m, don\'t, can\'t) must be written out in full. In SPEAKING, contractions are natural and good.';
+  var prompt='You are grading English for a Korean learner preparing for CELPIP. She is around CELPIP 4-5 and aiming for 7. Be accurate and specific, never flattering, and write all Korean naturally.'+inv+'\n\nTASK: '+task+extra+'\n\nHER ANSWER:\n"""\n'+String(ans).slice(0,4000)+'\n"""\n\nHer recurring error bosses (use these exact ids): '+bossList+'\n\nReturn ONLY a JSON object, no markdown fence:\n{"score": integer 0-100 (a complete, understandable answer earns 55-75 even with errors; 85+ only if nearly clean),\n'+rub+'"verdict": one direct Korean sentence naming the single most important issue,\n"corrections": up to 6 objects {"wrong": exact wrong text, "right": fixed version, "why": short Korean reason, "boss": one boss id or "misc"},\n"errorsFound": array of boss ids that actually appeared,\n"errorsAvoided": array of boss ids that had a clear chance to appear but she got right,\n"win": one short Korean sentence on what she did well,\n"next": one short Korean sentence - the single thing to fix next time}';
   fetch('https://api.anthropic.com/v1/messages',{method:'POST',
     headers:{'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
     body:JSON.stringify({model:model||'claude-sonnet-4-5',max_tokens:1600,messages:[{role:'user',content:prompt}]})
@@ -1107,11 +1456,13 @@ function gradeAI(){
     var txt=(d.content&&d.content[0]&&d.content[0].text)||'';
     var m=txt.match(/\{[\s\S]*\}/); var j=m?JSON.parse(m[0]):null;
     if(!j)throw new Error('응답을 읽지 못했어');
+    if(C.mech)j.mech=C.mech;else{j.contra=findContra(ans);j.contraKind=C.kind}
     finish(Math.max(0,Math.min(100,j.score|0)),j,ans,C.metrics);
   }).catch(function(e){
     busy=false;
     $('c-res').innerHTML='<div class="warn"><b>채점 실패</b> — '+esc(e.message||e)+'<br>설정에서 키와 모델을 확인해줘.</div>';
-    finish(55,{verdict:'채점을 못 했어. 답은 기록해둘게.',corrections:[],errorsFound:[],errorsAvoided:[]},ans,C.metrics);
+    if(C.mech)finish(C.mech.score,{verdict:'AI 채점은 실패해서 형식 점수만 냈어. 답은 기록해둘게.',corrections:[],errorsFound:[],errorsAvoided:[],mech:C.mech},ans,C.metrics);
+    else finish(55,{verdict:'채점을 못 했어. 답은 기록해둘게.',corrections:[],errorsFound:[],errorsAvoided:[],contra:findContra(ans),contraKind:C.kind},ans,C.metrics);
   });
 }
 
@@ -1119,10 +1470,15 @@ function gradeAI(){
 function finish(score,g,answer,metrics){
   clearInterval(tick);$('card').classList.remove('live');
   g=g||{};g.corrections=g.corrections||[];g.errorsFound=g.errorsFound||[];g.errorsAvoided=g.errorsAvoided||[];
-  var repeat=S.runs.some(function(r){return r.date===TD});
-  var bonus=g.bonus|0;
-  var gain=repeat?Math.round((score+bonus)/2):(score+bonus);
+  var inQ=QA,repeat=!inQ&&S.runs.some(function(r){return r.date===TD});
+  var mr=(C&&C.modR)||modEval(C?C.kind:'',String(answer||''));
+  var bonus=(g.bonus|0)+(mr.bonus|0);
+  var bnote=[g.bonusNote,mr.note].filter(Boolean).join(' · ');
+  var wgt=(inQ&&QOPT.w)||1;
+  var gain=Math.round(Math.max(0,score+bonus)*wgt);
+  if(repeat)gain=Math.round(gain/2);
   S.xp+=gain;
+  if(inQ&&S.quest){S.quest.scores[QI]=score;if(S.quest.i<=QI)S.quest.i=QI+1}
   var killed=[];
   g.errorsAvoided.forEach(function(id){if(S.bosses[id]>0){S.bosses[id]=Math.max(0,S.bosses[id]-12);if(S.bosses[id]===0)killed.push(id)}});
   g.errorsFound.forEach(function(id){if(S.bosses[id]!=null)S.bosses[id]=Math.min(100,S.bosses[id]+8)});
@@ -1134,6 +1490,9 @@ function finish(score,g,answer,metrics){
     else if(C.kind==='repair')prompt=C.items.map(function(x,i){return (i+1)+'. '+x[0]}).join('\n');
     else if(C.kind==='trap')prompt=C.it.q+'\n'+C.it.o.join('  ');
     else if(C.kind==='speed')prompt=C.set.q.map(function(x,i){return (i+1)+'. '+x}).join('\n');
+    else if(C.kind==='w1')prompt='Writing Task 1 · '+C.it.t+'\n'+C.it.info+'\nWrite an email to '+C.it.to+': '+C.it.bul.join(' / ');
+    else if(C.kind==='w2')prompt='Writing Task 2 · '+C.it.t+'\n'+C.it.info+'\nA: '+C.it.a+'\nB: '+C.it.b;
+    else if(C.kind==='reverse')prompt='Reading 거꾸로 · '+C.set.title+'\n'+C.set.qs.map(function(q,i){return (i+1)+'. '+q.q+' → '+q.o[q.a]}).join('\n');
     else if(C.kind==='readp1')prompt='Reading Part 1 · '+C.set.title+'\n'+C.set.from+'\n'+C.set.qs.map(function(q,i){return (i+1)+'. '+q.q}).join('\n');
     else if(C.kind==='listen'){var qn=0;prompt=C.set.part+' · '+C.set.title+'\n'+
       C.set.segs.map(function(s){return s.qs.map(function(q){return 'Q'+(++qn)+'. '+q.q}).join('\n')}).join('\n')} }
@@ -1146,10 +1505,11 @@ function finish(score,g,answer,metrics){
     verdict:g.verdict||'',corrections:g.corrections.slice(0,8),next:g.next||'',
     errorsFound:g.errorsFound,errorsAvoided:g.errorsAvoided};
   if(metrics)rec.metrics=metrics;
+  if(MOD)rec.mod=MOD;
   if(g.clb)rec.clb=g.clb;
   S.runs.push(rec);save();
 
-  var h='<div class="res"><div class="score"><span class="scn">'+score+'</span><span class="scx">/ 100'+(repeat?' · 오늘 두 번째라 절반 적립':'')+'</span></div>';
+  var h='<div class="res"><div class="score"><span class="scn">'+score+'</span><span class="scx">/ 100'+(repeat?' · 오늘 두 번째라 절반 적립':'')+(wgt<1?' · 워밍업은 XP '+Math.round(wgt*100)+'%':'')+'</span></div>';
   if(g.verdict)h+='<p class="vd">'+esc(g.verdict)+'</p>';
   if(g.rubric){
     var RB=[['content','내용·전개'],['vocabulary','어휘'],['readability','가독성'],['task','과제 충족']];
@@ -1163,21 +1523,166 @@ function finish(score,g,answer,metrics){
     if(g.rubricNote)h+='<p class="vd" style="margin-top:7px">'+esc(g.rubricNote)+'</p>';
   }
   if(g.clb)h+=bandHtml(g.clb,g.clbNote);
+  if(g.contra&&g.contraKind!=='speak'){
+    if(g.contra.length)h+='<div class="warn"><b>줄임말 '+g.contra.length+'종</b> — Writing에서는 전부 풀어 써야 해.<div class="fixes" style="margin-top:9px">'+
+      g.contra.map(function(c){return '<div class="fix"><span class="w">'+esc(c.w)+'</span> → <span class="r">'+esc(c.fix)+'</span>'+(c.n>1?'<span class="y">'+c.n+'회</span>':'')+'</div>'}).join('')+'</div></div>';
+    else h+='<div class="oknote">✓ 줄임말 0개. Writing은 이게 맞아.</div>';
+  } else if(g.contra&&g.contraKind==='speak'){
+    h+='<div class="oknote">말할 때 줄임말 '+g.contra.length+'개 — Speaking은 <b>많을수록 자연스러워.</b> Writing과 정반대야.</div>';
+  }
   if(g.corrections.length)h+='<div class="fixes">'+g.corrections.map(function(c){
     return '<div class="fix"><span class="w">'+esc(c.wrong)+'</span> → <span class="r">'+esc(c.right)+'</span>'+(c.why?'<span class="y">'+esc(c.why)+'</span>':'')+'</div>'}).join('')+'</div>';
-  if(bonus)h+='<p class="bonus">🏅 '+esc(g.bonusNote||'보너스')+' = +'+bonus+'</p>';
+  if(g.mech)h+=mechHtml(g.mech);
+  if(mr.html)h+=mr.html;
+  if(bonus)h+='<p class="bonusp'+(bonus<0?' neg':'')+'">'+(bonus>0?'🏅 ':'⚠ ')+esc(bnote||'보너스')+' = '+(bonus>0?'+':'')+bonus+'</p>';
   h+='<p class="gain">+'+gain+' XP'+(g.errorsAvoided.length?' · 보스 '+g.errorsAvoided.length+'체 타격':'')+
      (killed.length?' · 🏆 '+killed.map(function(k){return(BOSSES.filter(function(b){return b.id===k})[0]||{}).n}).join(', ')+' 격파!':'')+'</p>';
   if(g.win)h+='<p class="vd" style="color:var(--good);margin-top:7px">⬆ '+esc(g.win)+'</p>';
   if(g.next)h+='<p class="vd" style="margin-top:4px">→ 다음엔: '+esc(g.next)+'</p>';
-  if(C&&C.kind==='speak')h+='<div id="rec-slot">'+(sp.url?'<div class="hlab">내 녹음 다시 듣기</div><audio class="rv" controls src="'+sp.url+'"></audio>':'')+'</div>';
+  if(C&&C.kind==='speak')h+='<div id="rec-slot">'+(sp.url?'<div class="hlab">'+recLab()+'</div><audio class="rv" controls src="'+sp.url+'"></audio>':'')+'</div>';
   h+='</div>';
   $('c-res').insertAdjacentHTML('beforeend',h);
-  act('<button class="btn" id="nx">다음 챌린지</button><button class="btn2" id="ag">같은 걸 한 번 더</button>');
-  $('nx').onclick=function(){idle()};
-  $('ag').onclick=function(){idle(T);start()};
+  if(inQ&&Q&&S.quest){
+    var nxs=Q.steps[S.quest.i];
+    act('<button class="btn" id="nx">'+(nxs&&nxs.type==='reflect'?'마지막 — 한 줄 복기 →':'다음 단계 → '+esc(nxs?nxs.lab:''))+'</button><button class="btn2" id="ag">이 단계 다시</button>');
+    $('nx').onclick=function(){startStep()};
+    $('ag').onclick=function(){startStep(QI)};
+  } else {
+    act('<button class="btn" id="nx">다음 챌린지</button><button class="btn2" id="ag">같은 걸 한 번 더</button><button class="btn2" id="qh2">🗺️ 퀘스트</button>');
+    $('nx').onclick=function(){idle()};
+    $('ag').onclick=function(){idle(T);start()};
+    $('qh2').onclick=function(){home()};
+  }
   renderHud();renderBosses();renderHist();renderNb();
   window.scrollTo({top:$('card').offsetTop-20,behavior:'smooth'});
+}
+
+/* ============ 오늘의 퀘스트 ============ */
+var DOWK=['일','월','화','수','목','금','토'];
+var QA=false,MOD=null,QOPT={},Q=null,QI=0;
+function typeById(id){return TYPES.filter(function(x){return x.id===id})[0]}
+function dayInfo(ds){var p=ds.split('-'),u=Date.UTC(+p[0],+p[1]-1,+p[2]);var dn=Math.floor(u/864e5);return{dow:new Date(u).getUTCDay(),wk:Math.floor((dn+3)/7),dn:dn}}
+function makeQuest(ds){
+  var d=dayInfo(ds),k=d.wk,w=d.dow,i3=k%3,steps=[],name='';
+  if(w===0)return{date:ds,dow:w,rest:true,name:'쉬는 날',steps:[]};
+  var warm={type:'repair',mod:null,lab:'보스 워밍업',sub:'HP 높은 보스 3체 · 문장 5개',min:3,opt:{n:5,rush:true,w:0.4}};
+  var spk=function(i,pi,lab,mod){var t=SPEAK[i%SPEAK.length];
+    return{type:'speak',mod:mod||'plain',lab:lab,sub:'Speaking Task '+t.n+' · '+t.ko,min:mod==='retake'?5:3,opt:{ti:i%SPEAK.length,pi:pi}}};
+  if(w===1){name='Writing의 날';
+    steps=[warm,{type:'w1',mod:['invent','ban','switch'][i3],lab:'실전',sub:'Writing Task 1 · 이메일 · '+W1[k%W1.length].t,min:27,opt:{idx:k}}]}
+  else if(w===2){name='Speaking의 날';
+    steps=[warm,spk(k,k,'실전 ①',['retake','switch','ban'][i3]),spk(k+3,k+1,'실전 ②'),spk(k+5,k+2,'실전 ③')]}
+  else if(w===3){name='Reading의 날';
+    var ri=(2*k)%READ.length,rs=READ[ri];
+    if(i3===0)steps=[warm,{type:'readp1',mod:'plain',lab:'실전',sub:'Reading Part 1 · '+rs.title,min:11,opt:{idx:ri}},
+      {type:'readp1',mod:'reverse',lab:'거꾸로 복습',sub:'같은 지문 · 근거 문장 6개 찾기',min:5,opt:{idx:ri}}];
+    else steps=[warm,{type:'readp1',mod:i3===1?'hard':'plain',lab:'실전',sub:'Reading Part 1 · '+rs.title,min:i3===1?10:11,opt:{idx:ri}},
+      {type:'traphunt',mod:'plain',lab:'근거 한 방',sub:'함정 사냥 · 답 + 근거 문장',min:3,opt:{}}]}
+  else if(w===4){
+    var recent=S.runs.some(function(r){return r.type==='listen'&&r.date<ds&&r.date>shift(ds,-20)});
+    if(!recent){name='Listening의 날';
+      steps=[warm,{type:'listen',mod:['nomemo','plain'][k%2],lab:'실전',sub:'Listening Part 1 · '+LISTEN[0].title,min:8,opt:{}},spk(k+6,k+2,'말하기 한 판')]}
+    else{name='순발력의 날';
+      steps=[warm,{type:'speed',mod:'hard',lab:'실전',sub:'스피드 라운드 · 질문 8개',min:4,opt:{}},spk(k+6,k+2,'말하기 ①'),spk(k+1,k+4,'말하기 ②')]}
+  }
+  else if(w===5){name='Writing의 날';
+    steps=[warm,{type:'w2',mod:['ban','switch','invent'][i3],lab:'실전',sub:'Writing Task 2 · 설문 응답 · '+W2[k%W2.length].t,min:26,opt:{idx:k}}]}
+  else if(w===6){name='미니 모의고사';
+    var ri2=(2*k+1)%READ.length,wt=(k%2)?'w1':'w2',wb=wt==='w1'?W1:W2;
+    steps=[{type:'readp1',mod:'plain',lab:'Reading',sub:'Part 1 · '+READ[ri2].title,min:11,opt:{idx:ri2}},
+      {type:wt,mod:'plain',lab:'Writing',sub:(wt==='w1'?'Task 1 · 이메일 · ':'Task 2 · 설문 응답 · ')+wb[(k+3)%wb.length].t,min:wt==='w1'?27:26,opt:{idx:k+3}},
+      (function(x){x.sub=x.sub.replace('Speaking ','');return x})(spk(k+4,k+3,'Speaking'))]}
+  steps.push({type:'reflect',mod:null,lab:'한 줄 복기',sub:'잘한 것 하나 · 고칠 것 하나',min:1});
+  return{date:ds,dow:w,name:name,steps:steps};
+}
+function modKey(st){
+  if(!st.mod)return null;
+  if(st.mod==='switch')return st.type==='speak'?'switchS':'switchW';
+  return st.mod;
+}
+function questMod(){
+  for(var i=0;i<Q.steps.length;i++){var m=modKey(Q.steps[i]);if(m&&m!=='plain')return MODS[m]}
+  return MODS.plain;
+}
+function stepLi(s,i,cls,num,tail){
+  return '<li class="qstep '+cls+'"><span class="qsn">'+num+'</span><div class="qsx"><div class="qst">'+esc(s.lab)+' — '+esc(s.sub)+'</div>'+
+    '<div class="qss">'+esc(tail)+'</div></div></li>';
+}
+function home(){
+  clearInterval(tick);QA=false;MOD=null;QOPT={};C=null;T=null;
+  TD=today();
+  $('card').classList.remove('live');$('card').classList.remove('wide');
+  Q=makeQuest(TD);
+  if(!S.quest||S.quest.date!==TD)S.quest={date:TD,i:0,scores:[],done:false};
+  var qs=S.quest,total=Q.steps.reduce(function(a,s){return a+s.min},0);
+  $('c-ic').textContent=Q.rest?'🌿':'🗺️';
+  $('c-nm').textContent='오늘의 퀘스트';
+  $('c-mt').textContent=TD+' · '+DOWK[Q.dow]+'요일 · '+Q.name+(Q.rest?'':' · 약 '+total+'분');
+  $('c-st').textContent='';
+  $('c-res').innerHTML='';
+  if(Q.rest){
+    $('c-ds').textContent='일요일은 퀘스트가 없어. 쉬는 날이 계획 안에 있어야 월요일에 다시 와.';
+    $('c-body').innerHTML='';
+    act('<button class="btn2" id="fp">그래도 한 판 — 자유 플레이</button>');$('fp').onclick=function(){idle()};
+    return;
+  }
+  $('c-ds').textContent=qs.done?'오늘 퀘스트는 끝났어. 내일은 다른 조합이 와.':'하루에 하나. 위에서부터 순서대로 하면 끝나.';
+  var md=questMod(),lastR=null,h='';
+  for(var i=(S.reflects||[]).length-1;i>=0;i--){if(S.reflects[i].date<TD){lastR=S.reflects[i];break}}
+  if(lastR&&!qs.done)h+='<div class="qlast"><span class="who">지난번('+esc(lastR.date.slice(5))+')에 네가 적은 것 — 오늘은 이것부터</span>'+esc(lastR.fix)+'</div>';
+  h+='<div class="qmod"><div class="qmi">'+md.ic+'</div><div class="qmx"><div class="qmn">오늘의 변형 규칙 · '+esc(md.nm)+'</div><div class="qmd">'+esc(md.ds)+'</div></div></div>';
+  h+='<ol class="qsteps">'+Q.steps.map(function(s,i){
+    var done=i<qs.i,m=modKey(s);
+    var tail='약 '+s.min+'분'+((m&&m!=='plain')?' · '+MODS[m].ic+' '+MODS[m].nm:'')+((done&&qs.scores[i]!=null)?' · '+qs.scores[i]+'점':'');
+    return stepLi(s,i,done?'done':((i===qs.i&&!qs.done)?'now':''),done?'✓':(i+1),tail);
+  }).join('')+'</ol>';
+  if(qs.done&&qs.reflect)h+='<div class="qlast"><span class="who">오늘 네가 적은 것</span>잘한 것 — '+esc(qs.reflect.good)+'<br>고칠 것 — '+esc(qs.reflect.fix)+'</div>';
+  $('c-body').innerHTML=h;
+  if(qs.done){act('<button class="btn2" id="fp">더 하고 싶으면 — 자유 플레이</button>');$('fp').onclick=function(){idle()}}
+  else{
+    act('<button class="btn" id="qgo">'+(qs.i===0?'퀘스트 시작':(qs.i+1)+'단계부터 이어하기')+'</button><button class="btn2" id="fp">자유 플레이</button>');
+    $('qgo').onclick=function(){startStep()};$('fp').onclick=function(){idle()};
+  }
+}
+function startStep(idx){
+  if(!Q||!S.quest||S.quest.date!==TD)return home();
+  var i=(typeof idx==='number')?idx:S.quest.i,st=Q.steps[i];
+  if(!st)return home();
+  if(st.type==='reflect')return reflectStep();
+  QA=true;QI=i;QOPT=st.opt||{};MOD=(st.mod&&st.mod!=='plain')?st.mod:null;
+  $('card').classList.remove('wide');
+  $('c-body').innerHTML='';$('c-res').innerHTML='';
+  setHead(typeById(st.type));
+  start();
+  var m=modKey(st),md=(m&&m!=='plain')?MODS[m]:null;
+  $('c-ds').innerHTML='<b>퀘스트 '+(i+1)+' / '+Q.steps.length+' · '+esc(st.lab)+'</b>'+(md?' — '+md.ic+' <b>'+esc(md.nm)+'</b>: '+esc(md.ds):'');
+  window.scrollTo({top:Math.max(0,$('card').offsetTop-20),behavior:'smooth'});
+}
+function reflectStep(){
+  clearInterval(tick);QA=false;MOD=null;QOPT={};C=null;
+  $('card').classList.remove('live');$('card').classList.remove('wide');
+  var qs=S.quest;T=typeById('reflect');
+  $('c-ic').textContent='📝';$('c-nm').textContent='한 줄 복기';
+  $('c-mt').textContent=TD+' · 퀘스트 '+Q.steps.length+' / '+Q.steps.length+' · 1분';
+  $('c-st').textContent='';
+  $('c-ds').textContent='점수보다 이 두 줄이 남아. 다음 퀘스트 맨 위에 다시 뜰 거야.';
+  $('c-res').innerHTML='';
+  var sum=Q.steps.slice(0,-1).map(function(s,i){return stepLi(s,i,'done','✓',qs.scores[i]!=null?qs.scores[i]+'점':'완료')}).join('');
+  $('c-body').innerHTML='<ol class="qsteps">'+sum+'</ol>'+
+    '<label class="flab" for="rf1">오늘 잘한 것 하나</label><input type="text" class="finp" id="rf1" maxlength="120" autocomplete="off" placeholder="예: 줄임말을 안 썼다">'+
+    '<label class="flab" for="rf2">다음에 고칠 것 하나</label><input type="text" class="finp" id="rf2" maxlength="120" autocomplete="off" placeholder="예: 150단어를 못 채웠다">'+
+    '<p class="note" id="rfe" hidden>두 칸 다 한 줄씩 적어줘. 짧아도 돼.</p>';
+  act('<button class="btn" id="rfs">퀘스트 완료 · +30 XP</button>');
+  $('rfs').onclick=function(){
+    var a=$('rf1').value.trim(),b=$('rf2').value.trim();
+    if(a.length<2||b.length<2){$('rfe').hidden=false;return}
+    S.reflects=S.reflects||[];S.reflects.push({date:TD,good:a,fix:b});
+    qs.reflect={good:a,fix:b};qs.done=true;qs.i=Q.steps.length;
+    S.xp+=30;
+    S.runs.push({date:TD,type:'reflect',score:30,ts:Date.now(),prompt:DOWK[Q.dow]+'요일 · '+Q.name,answer:'잘한 것: '+a+'\n고칠 것: '+b,verdict:'',corrections:[],next:'',errorsFound:[],errorsAvoided:[]});
+    save();renderHud();renderHist();home();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
 }
 
 /* ============ 설정 ============ */
@@ -1199,9 +1704,9 @@ function loadModels(){
 $('ksave').onclick=function(){
   var v=$('k').value.trim(); if(!v)return;
   apiKey=v;try{localStorage.setItem(AKEY,v)}catch(e){}
-  keyUI();loadModels();idle();
+  keyUI();loadModels();home();
 };
-$('kclear').onclick=function(){apiKey='';model='';try{localStorage.removeItem(AKEY);localStorage.removeItem(MKEY)}catch(e){};$('model').innerHTML='<option value="">모델</option>';keyUI();idle()};
+$('kclear').onclick=function(){apiKey='';model='';try{localStorage.removeItem(AKEY);localStorage.removeItem(MKEY)}catch(e){};$('model').innerHTML='<option value="">모델</option>';keyUI();home()};
 $('model').onchange=function(){model=this.value;try{localStorage.setItem(MKEY,model)}catch(e){}};
 $('exp').onclick=function(){
   var s=S.runs.slice(-40).map(function(r){
@@ -1215,11 +1720,11 @@ $('exp').onclick=function(){
 };
 $('wipe').onclick=function(){
   if(!confirm('전투 기록·XP·보스 HP를 전부 지울까? 되돌릴 수 없어.'))return;
-  S={xp:SEED,bosses:{},runs:[]};BOSSES.forEach(function(b){S.bosses[b.id]=b.hp});save();
-  renderHud();renderBosses();renderHist();renderNb();idle();
+  S={xp:SEED,bosses:{},runs:[],quest:null,reflects:[]};BOSSES.forEach(function(b){S.bosses[b.id]=b.hp});save();
+  renderHud();renderBosses();renderHist();renderNb();home();
 };
 
 /* ============ 부팅 ============ */
 load();keyUI();if(apiKey)loadModels();
-renderHud();renderBosses();renderHist();renderNb();renderTypes();idle();
+renderHud();renderBosses();renderHist();renderNb();renderTypes();home();
 })();
