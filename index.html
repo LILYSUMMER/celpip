@@ -115,6 +115,59 @@ select{background:var(--surf);color:var(--ink);border:1px solid var(--line2);bor
 .vst dd{margin:2px 0 0;font-family:var(--m);font-weight:700;font-size:16px}
 .vst dd.bad{color:var(--hot)}.vst dd.ok{color:var(--good)}
 
+.seghead{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-family:var(--m);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:7px}
+.seghead span{letter-spacing:0;color:var(--hot)}
+.segdone{font-family:var(--m);font-size:11.5px;color:var(--good);background:var(--good-s);border-radius:3px;padding:7px 11px;margin-top:7px}
+#player audio{width:100%;margin-top:13px;display:block}
+.qb{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-child{border-top:0;padding-top:4px}
+.qn{font-family:var(--m);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--hot)}
+.qt{margin-top:4px;font-size:15.5px;font-weight:600;line-height:1.5}
+.star{margin-top:9px;background:transparent;border:1px dashed var(--line2);color:var(--mut);border-radius:99px;padding:5px 13px;font-size:12.5px;font-family:var(--m)}
+.star:hover{border-color:var(--gold);color:var(--gold)}
+.star.on{border-style:solid;border-color:var(--gold);background:var(--gold-s);color:var(--gold);font-weight:700}
+audio.rv{width:100%;display:block;margin-top:7px}
+.btn2.sp{padding:6px 12px;font-size:12.5px;font-family:var(--m)}
+.btn2.sp.on{border-color:var(--gold);color:var(--gold);background:var(--gold-s);font-weight:700}
+.rub{margin-top:13px;display:grid;gap:5px}
+.rb{display:grid;grid-template-columns:72px 1fr 26px;gap:10px;align-items:center}
+.rbn{font-size:12.5px;color:var(--mut)}
+.rbr{height:7px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.rbr i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.rbv{font-family:var(--m);font-weight:700;font-size:13px;text-align:right}
+.rb.low .rbr i{background:var(--hot)}
+.rb.low .rbn,.rb.low .rbv{color:var(--hot);font-weight:700}
+.clb{margin-top:14px;background:var(--surf2);border-radius:4px;padding:13px 15px;border-left:3px solid var(--line2)}
+.clb.ok{border-left-color:var(--good);background:var(--good-s)}
+.clbn{font-family:var(--d);font-size:26px;line-height:1.1;color:var(--gold)}
+.clb.ok .clbn{color:var(--good)}
+.clbd{font-family:var(--m);font-size:11px;color:var(--mut);margin-top:3px}
+.clbbar{position:relative;height:7px;background:var(--sunk);border-radius:4px;margin-top:10px;overflow:visible}
+.clbbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.clb.ok .clbbar i{background:var(--good)}
+.clbbar b{position:absolute;top:-4px;width:2px;height:15px;background:var(--hot);border-radius:1px}
+.stat dd.ok{color:var(--good)}.stat dd.bad{color:var(--hot)}
+.txw{margin-top:9px;background:var(--sunk);border-radius:3px;padding:5px 2px}
+.txl{padding:7px 11px;font-size:13.5px;line-height:1.65;border-left:3px solid transparent}
+.txl b{font-family:var(--m);font-size:11px;color:var(--mut);margin-right:5px}
+.txl.ev{background:var(--gold-s);border-left-color:var(--gold)}
+.evq{display:inline-block;margin-left:7px;font-family:var(--m);font-size:10.5px;font-weight:700;color:var(--bg);background:var(--gold);border-radius:99px;padding:1px 7px;vertical-align:1px}
+.card.wide{width:min(1340px,calc(100vw - 36px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+.rsplit{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4px;margin-top:14px;align-items:start}
+.rpas,.rq{background:var(--surf2);border-radius:3px;padding:16px 18px;max-height:72vh;overflow:auto}
+.rphead,.rqhead{font-family:var(--m);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);font-weight:700;margin-bottom:9px}
+.rpbody{font-size:15px;line-height:1.8}
+.rqr{display:grid;grid-template-columns:22px 1fr;gap:4px 7px;padding:9px 0;border-top:1px solid var(--line)}
+.rqr:first-of-type{border-top:0}
+.rqn{font-family:var(--m);font-size:12px;font-weight:700;color:var(--mut)}
+.rqt{font-size:14.5px;line-height:1.55}
+select.dd{grid-column:2;width:100%;margin-top:4px;font-size:13.5px;padding:7px 9px;border-color:var(--line2)}
+select.dd.set{border-color:var(--gold);color:var(--gold);font-weight:700}
+.rrep{font-size:14px;line-height:2.1;background:var(--surf);border-radius:3px;padding:13px}
+.bl{display:inline-block;font-family:var(--m);font-size:11.5px;color:var(--mut);vertical-align:middle}
+.bl select.dd{display:inline-block;width:auto;min-width:160px;max-width:100%;margin:0 0 0 4px;vertical-align:middle}
+@keyframes pulse{50%{opacity:.35}}
+@media (max-width:860px){.card.wide{width:auto;left:auto;transform:none}.rsplit{grid-template-columns:1fr}.rpas{max-height:46vh}.rq{max-height:none}.bl select.dd{min-width:140px}}
 .res{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
 .score{display:flex;align-items:baseline;gap:9px}
 .scn{font-family:var(--d);font-size:44px;line-height:1;color:var(--gold)}
@@ -125,6 +178,62 @@ select{background:var(--surf);color:var(--ink);border:1px solid var(--line2);bor
 .fix .w{color:var(--hot);text-decoration:line-through;text-decoration-thickness:1px}
 .fix .r{color:var(--good);font-weight:700}
 .fix .y{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+.bonusp{margin-top:11px;font-family:var(--m);font-size:13px;color:var(--gold);font-weight:700;background:var(--gold-s);display:inline-block;padding:5px 11px;border-radius:14px;max-width:100%;line-height:1.5}
+.bonusp.neg{color:var(--hot);background:var(--hot-s)}
+/* 오늘의 퀘스트 */
+.qlast{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-s);border-radius:0 3px 3px 0;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.qlast .who{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.05em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.qmod{margin-top:12px;display:flex;gap:12px;align-items:flex-start;padding:13px 15px;background:var(--surf2);border-radius:3px}
+.qmi{font-size:26px;line-height:1.15;flex:none}
+.qmx,.qsx{min-width:0;flex:1}
+.qmn{font-weight:700;font-size:15px;line-height:1.4}
+.qmd{margin-top:3px;font-size:14px;color:var(--ink2);line-height:1.6}
+.qsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:3px}
+.qstep{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;background:var(--surf2);border-radius:3px;border-left:3px solid transparent}
+.qstep.now{border-left-color:var(--gold);background:var(--surf);box-shadow:inset 0 0 0 1px var(--gold)}
+.qstep.done{color:var(--mut)}
+.qsn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surf);border:1px solid var(--line2);font-family:var(--m);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.qstep.done .qsn{background:var(--good);border-color:var(--good);color:#fff}
+.qstep.now .qsn{background:var(--gold);border-color:var(--gold);color:#14110A}
+.qst{font-size:14.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.qss{margin-top:2px;font-family:var(--m);font-size:11.5px;color:var(--mut);line-height:1.5}
+.flab{display:block;margin-top:16px;font-weight:700;font-size:14.5px}
+input.finp{margin-top:6px;font-family:var(--b);font-size:16px;padding:12px}
+/* 실전 Writing · 기계 채점 */
+.mech{margin-top:6px;display:grid;gap:3px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:var(--surf2);border-radius:3px;padding:9px 12px;font-size:14px}
+.mrl{font-weight:600}
+.mrp{font-family:var(--m);font-weight:700;color:var(--good);white-space:nowrap}
+.mrp.zero{color:var(--hot)}
+.mrn{grid-column:1/-1;color:var(--mut);font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}
+.wask{font-size:14.5px;line-height:1.6;font-weight:600}
+.wbul{margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.7}
+.wopt{margin-top:8px;padding:10px 12px;background:var(--surf);border-radius:3px;font-size:14.5px;line-height:1.55}
+textarea.wta{min-height:300px;background:var(--surf);font-size:16px}
+.cnt.in{color:var(--good);font-weight:700}
+.chk{margin-top:10px;display:grid;gap:7px}
+.chk label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.chk input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--gold)}
+/* 리딩 거꾸로 */
+.rvp{margin:10px 0 0}
+.sent{cursor:pointer;border-radius:2px;padding:2px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sent:hover{background:var(--gold-s)}
+#rvb.lock .sent{cursor:default}
+#rvb.lock .sent:hover{background:transparent}
+.sent.ok,#rvb.lock .sent.ok:hover{background:var(--good-s)}
+.sent.no,#rvb.lock .sent.no:hover{background:var(--hot-s);text-decoration:line-through;text-decoration-thickness:1px}
+.sent.ans,#rvb.lock .sent.ans:hover{background:var(--gold-s);font-weight:700}
+.revans{margin-top:10px;padding:11px 13px;background:var(--good-s);border-radius:3px;font-size:15px;font-weight:700;line-height:1.5}
+.revans .who{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.08em;color:var(--good);margin-bottom:3px}
+/* 리테이크 비교 */
+.cmp{margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.cmp>div{background:var(--surf2);border-radius:3px;padding:9px 10px;min-width:0}
+.cmp span{display:block;font-family:var(--m);font-size:10.5px;color:var(--mut)}
+.cmp b{display:block;font-family:var(--m);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.cmp i{display:block;font-style:normal;font-size:11.5px;margin-top:2px;font-weight:700}
+.cmp i.ok{color:var(--good)}
+.cmp i.no{color:var(--mut)}
+@media (max-width:560px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gain{margin-top:13px;font-family:var(--m);font-size:13px;color:var(--good);font-weight:700}
 .warn{margin-top:13px;padding:12px 14px;background:var(--hot-s);border-left:3px solid var(--hot);border-radius:0 3px 3px 0;font-size:14px;line-height:1.65}
 .warn b{color:var(--hot)}
@@ -232,7 +341,7 @@ section h2{font-size:24px;margin-top:6px}
   <dl class="stats">
     <div class="stat"><dt>연속</dt><dd id="s-streak">—</dd></div>
     <div class="stat"><dt>총 전투</dt><dd id="s-runs">—</dd></div>
-    <div class="stat"><dt>평균</dt><dd id="s-avg">—</dd></div>
+    <div class="stat"><dt>추정 CLB</dt><dd id="s-avg">—</dd></div>
     <div class="stat"><dt>격파</dt><dd id="s-kill">—</dd></div>
   </dl>
 </header>
@@ -274,7 +383,7 @@ section h2{font-size:24px;margin-top:6px}
 
 <section id="sec-set">
   <div class="slab">Settings</div><h2>설정</h2>
-  <p class="sint">챌린지는 <strong>키 없이도 다 돌아가.</strong> 작문(이메일·설문·핫테이크)은 키가 없으면 기계 검사 + 모범답안 비교, 키가 있으면 AI 첨삭까지. 🥊 역할극만 키가 꼭 필요해.</p>
+  <p class="sint">🎤 스피킹·🛠️ 문장 수리소·🔍 함정 사냥·⚡ 스피드는 <strong>키 없이도 다 돌아가</strong> (정답이 안에 들어 있어). 자유 작문 3종만 AI 채점이 필요해. <strong>오늘의 퀘스트도 키 없이 끝까지 돼.</strong> 실전 Writing은 키가 없으면 형식(분량·구조·줄임말·단골 오타)만, 키가 있으면 문장까지 채점해.</p>
   <div class="set">
     <label for="k">Anthropic API 키 <span class="pill" id="kst">없음</span></label>
     <input type="password" id="k" placeholder="sk-ant-... (이 브라우저에만 저장돼)" autocomplete="off">
