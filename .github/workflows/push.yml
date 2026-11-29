@@ -1,0 +1,36 @@
+name: 아침 알림 (web push)
+
+# 밴쿠버 아침 시간대(UTC 12:50~16:50)에 매시 50분마다 깨어나서,
+# 스크립트가 밴쿠버 현지 시각이 PUSH_HOUR(기본 6시)인지 확인한 뒤 보낸다.
+# 서머타임이 바뀌어도 cron을 안 고쳐도 되게 한 것. 월~토만.
+on:
+  schedule:
+    - cron: '50 12-16 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '시간·기록 상관없이 지금 보내기 (테스트)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save --no-audit --no-fund web-push@4
+      - run: node scripts/push.mjs
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_PUBLIC_KEY: 'BCaFtissK74K-vlxdLsMc6jROSkovbucQ8Q6dHh9mpvVJ73_kcFuUZcatP8C7FXFD-IxQIwsCtWuwuC0JFENRkA'
+          PUSH_HOUR: ${{ vars.PUSH_HOUR || '6' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}

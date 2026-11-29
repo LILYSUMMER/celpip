@@ -88,7 +88,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-vis
 .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .btn{background:var(--gold);color:#14110A;border:0;padding:11px 20px;border-radius:3px;font-weight:700;font-size:14.5px}
 .btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn:disabled,.btn2:disabled{opacity:.45;cursor:default;filter:none}
 .btn2{background:transparent;color:var(--ink2);border:1px solid var(--line2);padding:11px 16px;border-radius:3px;font-weight:600;font-size:14px}
 .btn2:hover{border-color:var(--gold);color:var(--gold)}
 textarea{width:100%;margin-top:13px;min-height:150px;padding:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:3px;font-family:var(--b);font-size:15px;line-height:1.65;resize:vertical}
@@ -188,8 +188,20 @@ section h2{font-size:24px;margin-top:6px}
 .set label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--m);font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mut)}
 .pill.on{border-color:var(--good);color:var(--good)}
+.step{margin-top:14px;background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:16px}
+.step-q{margin-top:8px;font-size:17px;line-height:1.6;min-height:2.6em}
+.step-q .w{color:var(--hot)}
+.step input{margin-top:12px;font-size:16px;padding:13px}
+.tabs{display:none}
 @media (max-width:560px){
-  .wrap{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top)}
+  .wrap{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surf);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px -12px rgba(0,0,0,.4)}
+  .tabs button{flex:1;background:none;border:0;color:var(--mut);font-size:18px;line-height:1.1;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+  .tabs button span{font-family:var(--m);font-size:10px;letter-spacing:.04em}
+  .tabs button:active{color:var(--gold)}
+  .card.live #c-act{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--surf);padding:10px 0 4px;margin-top:10px;z-index:5;box-shadow:0 -10px 10px -10px rgba(0,0,0,.25)}
+  .hud{padding-top:14px}.stats{margin-top:10px}.stat{padding:6px 10px}.stat dd{font-size:15px}
+  h2{font-size:21px}section{padding-block:24px}
   .boss{grid-template-columns:1fr 62px 38px;gap:8px}.stats,.vst{flex-wrap:wrap}.stat,.vst>div{flex:1 1 44%}
   .card{padding:16px 14px}.cnm{font-size:20px}
   textarea,input[type=text],input[type=password],select{font-size:16px}
@@ -237,30 +249,30 @@ section h2{font-size:24px;margin-top:6px}
   <div id="c-res"></div>
 </div>
 
-<section>
+<section id="sec-boss">
   <div class="slab">Boss Roster</div><h2>남은 보스</h2>
   <p class="sint">네가 실제 제출물에서 반복한 오류들. 챌린지에서 피하면 HP가 깎이고, 또 나오면 회복해. <strong>0이면 격파.</strong></p>
   <div class="bosses" id="bosses"></div>
 </section>
 
-<section>
+<section id="sec-hist">
   <div class="slab">Battle Log</div><h2>전투 기록</h2>
   <p class="sint">누르면 문제·내 답·교정이 그대로 나와.</p>
   <div class="hist" id="hist"></div>
 </section>
 
-<section>
+<section id="sec-nb">
   <div class="slab">Error Notebook</div><h2>오답 노트</h2>
   <p class="sint">받은 교정을 보스별로 모은 것. 줄이 멈추기 시작하면 잡힌 거야.</p>
   <div class="nb" id="nb"></div>
 </section>
 
-<section>
+<section id="sec-deck">
   <div class="slab">Challenge Deck</div><h2>나올 수 있는 것들</h2>
   <div class="types" id="types"></div>
 </section>
 
-<section>
+<section id="sec-set">
   <div class="slab">Settings</div><h2>설정</h2>
   <p class="sint">챌린지는 <strong>키 없이도 다 돌아가.</strong> 작문(이메일·설문·핫테이크)은 키가 없으면 기계 검사 + 모범답안 비교, 키가 있으면 AI 첨삭까지. 🥊 역할극만 키가 꼭 필요해.</p>
   <div class="set">
@@ -269,8 +281,10 @@ section h2{font-size:24px;margin-top:6px}
     <div class="row">
       <button class="btn2" id="ksave">저장</button>
       <button class="btn2" id="kclear">삭제</button>
+      <button class="btn2" id="ktest">채점 테스트</button>
       <select id="model"><option value="">모델 (키 저장하면 채워짐)</option></select>
     </div>
+    <p class="note" id="kln" style="margin-top:10px"></p>
     <p class="note" style="margin-top:12px">키는 <strong>네 브라우저에만</strong> 저장되고 깃허브엔 안 올라가. console.anthropic.com 에서 발급. 채점 한 번에 1센트 안팎이야.</p>
   </div>
   <div class="set">
@@ -287,6 +301,22 @@ section h2{font-size:24px;margin-top:6px}
     토큰 만들기: github.com → Settings → Developer settings → Personal access tokens → <strong>Tokens (classic)</strong> → Generate → 권한은 <strong>gist</strong> 하나만 체크 → 만료 No expiration. 토큰은 이 브라우저에만 저장돼.</p>
   </div>
   <div class="set">
+    <label>아침 알림 <span class="pill" id="pst">꺼짐</span></label>
+    <p class="note" style="margin-top:0">아침 6시(밴쿠버)에 <strong>오늘 기록이 없을 때만</strong> 폰으로 알림이 와. 연속 일수, 끊긴 날짜, 오늘이 무슨 날인지 문구가 바뀌어. 아이폰은 <strong>홈 화면 앱</strong>에서 켜야 해.</p>
+    <div class="row">
+      <button class="btn2" id="pon">🔔 알림 켜기</button>
+      <button class="btn2" id="poff">끄기</button>
+      <button class="btn2" id="ptest">표시 테스트</button>
+    </div>
+    <p class="note" id="pln" style="margin-top:10px"></p>
+    <details class="hrow" style="margin-top:12px"><summary><span class="hd">설정</span><span>발송기 연결 (처음 한 번)</span><span></span></summary><div class="hb">
+      <p class="note" style="margin-top:0">알림은 네 깃허브 리포의 Actions가 보낸다. 리포 → Settings → Secrets and variables → Actions → <strong>New repository secret</strong> 두 개:</p>
+      <p class="note" style="margin-top:8px"><code>GIST_ID</code> = <span class="mono" id="pgid">(자동 백업을 먼저 연결해)</span> <button class="btn2" id="pgcopy" style="padding:3px 9px;font-size:12px">복사</button></p>
+      <p class="note" style="margin-top:6px"><code>VAPID_PRIVATE_KEY</code> = 클로드가 따로 준 키</p>
+      <p class="note" style="margin-top:8px">시간 바꾸기: 같은 화면 <strong>Variables</strong> 탭 → <code>PUSH_HOUR</code> = 7 (밴쿠버 기준 시). 없으면 6시.<br>테스트: 리포 → Actions → "아침 알림" → Run workflow. 1분 안에 폰에 와야 정상.</p>
+    </div></details>
+  </div>
+  <div class="set">
     <label>수동 백업 — 자동 백업을 안 켰을 때만 필요해.</label>
     <div class="row" style="margin-top:6px">
       <button class="btn2" id="dl">⬇ JSON 백업</button>
@@ -301,6 +331,13 @@ section h2{font-size:24px;margin-top:6px}
 </section>
 
 </div>
+<nav class="tabs" id="tabs" aria-label="바로가기">
+  <button data-go="card">⚔️<span>챌린지</span></button>
+  <button data-go="sec-boss">👾<span>보스</span></button>
+  <button data-go="sec-hist">📜<span>기록</span></button>
+  <button data-go="sec-nb">📓<span>오답</span></button>
+  <button data-go="sec-set">⚙️<span>설정</span></button>
+</nav>
 <script src="app.js"></script>
 </body>
 </html>

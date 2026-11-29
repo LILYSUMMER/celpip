@@ -385,7 +385,7 @@ var TYPES=[
 ];
 
 /* ============ 상태 ============ */
-var KEY='celpip_arena_v1', AKEY='celpip_arena_key', MKEY='celpip_arena_model';
+var KEY='celpip_arena_v1', AKEY='celpip_arena_key', MKEY='celpip_arena_model', DEF_MODEL='claude-opus-5-5';
 var S={xp:SEED,bosses:{},runs:[]};
 BOSSES.forEach(function(b){S.bosses[b.id]=b.hp});
 var apiKey='', model='';
@@ -535,20 +535,39 @@ function timerUI(){
 }
 
 /* --- 문장 수리소 --- */
+/* 한 문항씩 보여주는 입력기. 폰에서 8줄짜리 textarea를 번호 맞춰 쓰는 건 고문이라서. */
+function stepper(opt){
+  /* opt: {items:[...], label:'문장', render(item,i)->html, placeholder, onDone(answers)} */
+  C.ans=C.ans||[];C.i=0;
+  $('c-body').insertAdjacentHTML('beforeend','<div class="step"><div class="phase" id="st-ph"></div><div class="step-q" id="st-q"></div>'+
+    '<input type="text" id="st-in" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="'+esc(opt.placeholder||'')+'">'+
+    '<div class="row" style="margin-top:10px"><button class="btn2" id="st-prev">← 이전</button><span class="sp"></span><button class="btn" id="st-next">다음 →</button></div></div>');
+  function show(){
+    var n=opt.items.length,i=C.i;
+    $('st-ph').textContent=opt.label+' '+(i+1)+' / '+n;
+    $('st-q').innerHTML=opt.render(opt.items[i],i);
+    $('st-in').value=C.ans[i]||'';$('st-in').focus();
+    $('st-prev').disabled=i===0;$('st-next').textContent=i===n-1?'제출 · 채점':'다음 →';
+  }
+  function keep(){C.ans[C.i]=$('st-in').value.trim()}
+  $('st-prev').onclick=function(){keep();if(C.i>0){C.i--;show()}};
+  $('st-next').onclick=function(){keep();if(C.i<opt.items.length-1){C.i++;show()}else opt.onDone(C.ans.slice())};
+  $('st-in').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('st-next').click()}};
+  show();
+}
 function buildRepair(){
   var items;
   if(T.focus){var f=REPAIR.filter(function(x){return x[2]===T.focus}),rest=REPAIR.filter(function(x){return x[2]!==T.focus});
     items=pickN(f,Math.min(5,f.length)).concat(pickN(rest,8-Math.min(5,f.length)));items=pickN(items,items.length)}
   else items=pickN(REPAIR,8);
   C={kind:'repair',items:items,focus:T.focus||null};
-  $('c-body').innerHTML='<div class="scen">아래 8문장에 각각 <strong>오류가 하나씩</strong> 있어. 고친 문장을 한 줄에 하나씩 써.</div>'+
-    '<ul class="items">'+items.map(function(i){return '<li>'+esc(i[0])+'</li>'}).join('')+'</ul>'+
-    '<textarea id="ans" placeholder="1. ...&#10;2. ..."></textarea><div class="cnt" id="cnt">0 단어</div>';
-  wire(); timerUI(); $('sub').onclick=gradeRepair;
+  $('c-body').innerHTML='<div class="scen">문장 8개에 각각 <strong>오류가 하나씩</strong> 있어. 고친 문장 전체를 다시 써. 엔터로 다음.</div>';
+  timerUI(); act('<span class="tmr" id="tm">0:00</span>');
+  stepper({items:items,label:'문장',placeholder:'고친 문장',render:function(it){return '<span class="w">'+esc(it[0])+'</span>'},onDone:gradeRepair});
 }
-function gradeRepair(){
+function gradeRepair(lines){
   clearInterval(tick);
-  var lines=($('ans').value||'').split('\n').map(function(s){return s.replace(/^\s*\d+[.)]\s*/,'').trim()}).filter(Boolean);
+  lines=(lines||C.ans||[]).map(function(s){return String(s||'').trim()});
   var norm=function(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()};
   var cors=[],hit=0,avoided={},found={};
   C.items.forEach(function(it,i){
@@ -564,7 +583,7 @@ function gradeRepair(){
   finish(score,{verdict:hit+' / 8 정답.'+(hit>=7?' 거의 다 잡았어.':hit>=5?' 절반은 넘었어.':' 아래 교정을 소리 내서 한 번 읽어.'),
     corrections:cors,errorsFound:Object.keys(found),errorsAvoided:Object.keys(avoided),
     next:cors.length?('다음 타깃: '+(BOSSES.filter(function(b){return b.id===cors[0].boss})[0]||{n:''}).n):'8개 전부 정답. 난이도를 올릴 때야.'},
-    $('ans').value);
+    lines.map(function(l,i){return (i+1)+'. '+(l||'-')}).join('\n'));
 }
 
 /* --- 함정 사냥 --- */
@@ -601,21 +620,20 @@ function gradeTrap(){
 /* --- 스피드 --- */
 function buildSpeed(){
   var set=one(SPEED); C={kind:'speed',set:set};
-  $('c-body').innerHTML='<div class="scen">8개 질문에 <strong>한 문장씩</strong> 영어로. 빠르게, 고치지 말고.</div>'+
-    '<ul class="items">'+set.q.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>'+
-    '<textarea id="ans" placeholder="1. ...&#10;2. ..."></textarea><div class="cnt" id="cnt">0 단어</div>';
-  wire(); timerUI(); $('sub').onclick=gradeSpeed;
+  $('c-body').innerHTML='<div class="scen">질문 8개에 <strong>한 문장씩</strong> 영어로. 빠르게, 고치지 말고. 4분 안쪽이 목표.</div>';
+  timerUI(); act('<span class="tmr" id="tm">0:00</span>');
+  stepper({items:set.q,label:'질문',placeholder:'한 문장으로',render:function(q){return esc(q)},onDone:gradeSpeed});
 }
-function gradeSpeed(){
+function gradeSpeed(lines){
   clearInterval(tick);
   var secs=Math.round((Date.now()-t0)/1000);
-  var lines=($('ans').value||'').split('\n').map(function(s){return s.replace(/^\s*\d+[.)]\s*/,'').trim()}).filter(Boolean);
-  var done=Math.min(8,lines.length);
+  lines=(lines||C.ans||[]).map(function(s){return String(s||'').trim()});
+  var done=lines.filter(Boolean).length;
   var fast=secs<=240, score=Math.round(done/8*70)+(fast?30:Math.max(0,30-Math.round((secs-240)/10)));
   var cors=C.set.q.map(function(q,i){return {wrong:lines[i]||'(빈칸)',right:C.set.m[i],why:q,boss:'misc'}}).slice(0,8);
   finish(Math.min(100,score),{verdict:done+'/8 작성 · '+fmt(secs)+'. '+(fast?'속도 좋아.':'4분 안쪽을 목표로.'),
     corrections:cors,errorsFound:[],errorsAvoided:[],
-    next:'모범답안과 비교해서 네 문장이 더 짧거나 시제가 틀린 곳만 표시해둬.'},$('ans').value);
+    next:'모범답안과 비교해서 네 문장이 더 짧거나 시제가 틀린 곳만 표시해둬.'},lines.map(function(l,i){return (i+1)+'. '+(l||'-')}).join('\n'));
 }
 
 /* --- 브라우저 TTS (듣기·철자 공용) --- */
@@ -1066,11 +1084,12 @@ function gradeAI(){
   var prompt='You are grading English for a Korean learner preparing for CELPIP. She is around CELPIP 4-5 and aiming for 7. Be accurate and specific, never flattering, and write all Korean naturally.\n\nTASK: '+task+extra+'\n\nHER ANSWER:\n"""\n'+String(ans).slice(0,4000)+'\n"""\n\nHer recurring error bosses (use these exact ids): '+bossList+'\n\nReturn ONLY a JSON object, no markdown fence:\n{"score": integer 0-100 (a complete, understandable answer earns 55-75 even with errors; 85+ only if nearly clean),\n"verdict": one direct Korean sentence naming the single most important issue,\n"corrections": up to 6 objects {"wrong": exact wrong text, "right": fixed version, "why": short Korean reason, "boss": one boss id or "misc"},\n"errorsFound": array of boss ids that actually appeared,\n"errorsAvoided": array of boss ids that had a clear chance to appear but she got right,\n"win": one short Korean sentence on what she did well,\n"next": one short Korean sentence - the single thing to fix next time}';
   fetch('https://api.anthropic.com/v1/messages',{method:'POST',
     headers:{'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:model||'claude-sonnet-4-5',max_tokens:1600,messages:[{role:'user',content:prompt}]})
+    body:JSON.stringify({model:model||DEF_MODEL,max_tokens:4000,output_config:{effort:'low'},messages:[{role:'user',content:prompt}]})
   }).then(function(r){return r.json()}).then(function(d){
     busy=false;
-    if(d.error)throw new Error(d.error.message||'API error');
-    var txt=(d.content&&d.content[0]&&d.content[0].text)||'';
+    if(d.error)throw new Error((d.error.type?d.error.type+': ':'')+(d.error.message||'API error'));
+    if(d.stop_reason==='refusal')throw new Error('모델이 이 답변 채점을 거절했어 (refusal)');
+    var txt=(d.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join('');
     var m=txt.match(/\{[\s\S]*\}/); var j=m?JSON.parse(m[0]):null;
     if(!j)throw new Error('응답을 읽지 못했어');
     if(C.kind==='email'||C.kind==='survey'||C.kind==='hot'){
@@ -1133,21 +1152,46 @@ function finish(score,g,answer,metrics){
 }
 
 /* ============ 설정 ============ */
-function keyUI(){
-  $('kst').textContent=apiKey?'연결됨':'없음';
-  $('kst').className='pill'+(apiKey?' on':'');
+function keyUI(msg,bad){
+  $('kst').textContent=apiKey?(bad?'오류':'연결됨'):'없음';
+  $('kst').className='pill'+(apiKey&&!bad?' on':'');
   if(apiKey)$('k').value='';
+  var ln=$('kln');if(ln)ln.textContent=msg||'';
 }
 function loadModels(){
   if(!apiKey)return;
-  fetch('https://api.anthropic.com/v1/models?limit=40',{headers:{'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}})
-   .then(function(r){return r.json()}).then(function(d){
-     if(!d.data)return;
+  keyUI('키 확인 중…');
+  fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}})
+   .then(function(r){return r.json().then(function(d){if(!r.ok||d.error)throw new Error((d.error&&(d.error.type+': '+d.error.message))||('HTTP '+r.status));return d})})
+   .then(function(d){
+     if(!d.data||!d.data.length)throw new Error('모델 목록이 비어 있어');
+     var ids=d.data.map(function(m){return m.id});
+     /* 기본값: 저장된 모델이 목록에 있으면 그것, 없으면 DEF_MODEL, 그것도 없으면 첫 번째 */
+     if(ids.indexOf(model)<0)model=ids.indexOf(DEF_MODEL)>=0?DEF_MODEL:ids[0];
+     try{localStorage.setItem(MKEY,model)}catch(e){}
      var sel=$('model');
      sel.innerHTML=d.data.map(function(m){return '<option value="'+esc(m.id)+'"'+(m.id===model?' selected':'')+'>'+esc(m.display_name||m.id)+'</option>'}).join('');
-     if(!model&&d.data.length){model=d.data[0].id;try{localStorage.setItem(MKEY,model)}catch(e){}}
-   }).catch(function(){});
+     keyUI('연결 확인됨. 채점 모델: '+model+' (바꾸려면 옆 메뉴)');
+   }).catch(function(e){
+     var m=e.message||'실패';
+     if(/authentication|invalid x-api-key|401/i.test(m))m='키가 틀렸어. console.anthropic.com → API Keys에서 새로 발급해 통째로 붙여넣어.';
+     else if(/billing|credit|402|permission/i.test(m))m='키는 맞는데 결제/크레딧이 없어. console.anthropic.com → Billing에서 $5라도 충전해야 돼. ('+m+')';
+     else if(/Failed to fetch|NetworkError|Load failed/i.test(m))m='네트워크에서 막혔어. 광고 차단기/VPN을 끄고 다시.';
+     keyUI(m,true);
+   });
 }
+$('ktest').onclick=function(){
+  if(!apiKey){keyUI('키부터 저장해',true);return}
+  keyUI('테스트 중…');
+  fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+    headers:{'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:model||DEF_MODEL,max_tokens:50,output_config:{effort:'low'},messages:[{role:'user',content:'Reply with exactly: OK'}]})})
+   .then(function(r){return r.json()}).then(function(d){
+     if(d.error)throw new Error(d.error.type+': '+d.error.message);
+     var t=(d.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join('').trim();
+     keyUI('채점 테스트 성공 ('+(model||DEF_MODEL)+' → "'+t.slice(0,20)+'"). 이제 작문 챌린지에 AI 첨삭이 붙어.');
+   }).catch(function(e){keyUI('테스트 실패: '+(e.message||e),true)});
+};
 $('ksave').onclick=function(){
   var v=$('k').value.trim(); if(!v)return;
   apiKey=v;try{localStorage.setItem(AKEY,v)}catch(e){}
@@ -1210,6 +1254,7 @@ function cloudPull(){
 }
 function cloudUI(msg){
   var st=$('gst'),ln=$('gln');if(!st)return;
+  var g=$('pgid');if(g)g.textContent=cloud.gist||'(자동 백업을 먼저 연결해)';
   if(!cloud.tok){st.textContent='꺼짐';st.className='pill';if(ln)ln.textContent='';return}
   st.className='pill'+(cloud.err?'':' on');
   st.textContent=msg||(cloud.err?'오류':'켜짐');
@@ -1237,6 +1282,55 @@ $('gsave').onclick=function(){
 $('gclear').onclick=function(){cloud.tok='';cloud.gist='';cloud.err='';try{localStorage.removeItem(GKEY);localStorage.removeItem(GID)}catch(e){};cloudUI()};
 $('gpull').onclick=cloudPull;
 $('gpush').onclick=function(){cloud.dirty=true;cloudPush()};
+/* ============ 아침 알림 (web push) ============
+   구독 정보는 자동 백업 Gist에 celpip-push.json 으로 올라가고, GitHub Actions(.github/workflows/push.yml)가
+   아침에 Gist를 읽어 오늘 기록이 없을 때만 보낸다. 아이폰은 홈 화면 앱에서만 된다. */
+var VAPID_PUB='BCaFtissK74K-vlxdLsMc6jROSkovbucQ8Q6dHh9mpvVJ73_kcFuUZcatP8C7FXFD-IxQIwsCtWuwuC0JFENRkA',PKEY='celpip_arena_push';
+function b64u(s){var p='='.repeat((4-s.length%4)%4),b=(s+p).replace(/-/g,'+').replace(/_/g,'/'),r=atob(b),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function pushUI(msg,bad){
+  var st=$('pst'),ln=$('pln');if(!st)return;
+  var on=false;try{on=!!localStorage.getItem(PKEY)}catch(e){}
+  st.textContent=bad?'오류':(on?'켜짐':'꺼짐');st.className='pill'+(on&&!bad?' on':'');
+  if(ln)ln.innerHTML=msg||(on?'이 폰에 등록됨. 아침에 오늘 기록이 없을 때만 온다.':'');
+  var g=$('pgid');if(g)g.textContent=cloud.gist||'(자동 백업을 먼저 연결해)';
+}
+function pushOn(){
+  var e=env();
+  if(e.ios&&!e.standalone){pushUI('아이폰은 <b>홈 화면에 추가한 앱</b>에서 열어야 알림이 돼. Safari 탭에선 안 돼.',true);return}
+  if(!pushSupported()){pushUI('이 브라우저는 푸시를 지원하지 않아.'+(e.ios?' iOS 16.4 이상인지 확인해줘.':''),true);return}
+  if(!cloud.tok){pushUI('먼저 위의 <b>자동 백업</b>을 연결해. 알림 발송기가 거기서 구독 정보를 읽어.',true);return}
+  pushUI('권한 요청 중…');
+  Notification.requestPermission().then(function(p){
+    if(p!=='granted')throw new Error('알림 권한이 거부됐어. 아이폰 설정 → 알림 → 셀핍에서 켜줘.');
+    return navigator.serviceWorker.ready;
+  }).then(function(reg){
+    return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)})});
+  }).then(function(sub){
+    var j=JSON.stringify(sub.toJSON());
+    try{localStorage.setItem(PKEY,j)}catch(x){}
+    pushUI('Gist에 등록 중…');
+    var files={};files['celpip-push.json']={content:j};
+    var p=cloud.gist?Promise.resolve(cloud.gist):gh('POST','/gists',{description:'셀핍 아레나 기록 (자동 백업)',public:false,files:{'celpip-arena.json':{content:backupJSON()}}}).then(function(g){cloud.gist=g.id;try{localStorage.setItem(GID,g.id)}catch(x){}return g.id});
+    return p.then(function(id){return gh('PATCH','/gists/'+id,{files:files})});
+  }).then(function(){pushUI('켜짐. 이제 리포 Settings → Secrets에 아래 두 값이 들어 있어야 실제로 와. 테스트는 Actions → "아침 알림" → Run workflow.')})
+    .catch(function(err){try{localStorage.removeItem(PKEY)}catch(x){};pushUI(esc(err.message||String(err)),true)});
+}
+function pushOff(){
+  try{localStorage.removeItem(PKEY)}catch(x){}
+  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(s)return s.unsubscribe()}).catch(function(){});
+  if(cloud.tok&&cloud.gist)gh('PATCH','/gists/'+cloud.gist,{files:{'celpip-push.json':null}}).catch(function(){});
+  pushUI('껐어.');
+}
+function pushTest(){
+  if(!('Notification' in window)){pushUI('이 브라우저는 알림 API가 없어.',true);return}
+  Notification.requestPermission().then(function(p){
+    if(p!=='granted'){pushUI('알림 권한이 꺼져 있어.',true);return}
+    return navigator.serviceWorker.ready.then(function(reg){return reg.showNotification('셀핍 아레나',{body:'알림 표시 테스트. 이게 보이면 폰 쪽은 준비 끝.',icon:'./icons/icon-192.png',tag:'celpip-test'})}).then(function(){pushUI('테스트 알림을 띄웠어. 안 보이면 아이폰 설정 → 알림 → 셀핍을 확인해.')});
+  }).catch(function(e){pushUI(esc(e.message||String(e)),true)});
+}
+$('pon').onclick=pushOn;$('poff').onclick=pushOff;$('ptest').onclick=pushTest;
+$('pgcopy').onclick=function(){if(cloud.gist&&navigator.clipboard)navigator.clipboard.writeText(cloud.gist).then(function(){$('pgcopy').textContent='✓';setTimeout(function(){$('pgcopy').textContent='복사'},1200)})};
 function backupJSON(){return JSON.stringify({app:'celpip_arena',v:1,exported:new Date().toISOString(),xp:S.xp,bosses:S.bosses,runs:S.runs},null,1)}
 $('dl').onclick=function(){
   var blob=new Blob([backupJSON()],{type:'application/json'}),a=document.createElement('a');
@@ -1272,9 +1366,13 @@ $('wipe').onclick=function(){
   renderHud();renderBosses();renderHist();renderNb();idle();
 };
 
+/* ============ 하단 탭 (폰) ============ */
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){
+  b.onclick=function(){var el=document.getElementById(b.dataset.go);if(el)window.scrollTo({top:el.offsetTop-10,behavior:'smooth'})};
+});
 /* ============ 부팅 ============ */
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
-load();keyUI();if(apiKey)loadModels();ttsLoad();cloudUI();
+load();keyUI();if(apiKey)loadModels();ttsLoad();cloudUI();pushUI();
 window.addEventListener('online',function(){if(cloud.dirty)cloudQueue()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&cloud.dirty){clearTimeout(cloud.timer);cloudPush()}});
 renderHud();renderBosses();renderHist();renderNb();renderTypes();idle();
