@@ -7,7 +7,7 @@ const webpush = createRequire(import.meta.url)('web-push');
 
 const TZ = 'America/Vancouver';
 const { GIST_ID, VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, FORCE, DRY_RUN, GIST_JSON } = process.env;
-const PUSH_HOUR = parseInt(process.env.PUSH_HOUR || '6', 10);
+const PUSH_HOUR = parseInt(process.env.PUSH_HOUR || '7', 10);
 
 function local(d = new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false, weekday: 'short' }).formatToParts(d).map(p => [p.type, p.value]));

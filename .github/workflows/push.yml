@@ -1,7 +1,7 @@
 name: 아침 알림 (web push)
 
 # 밴쿠버 아침 시간대(UTC 12:50~16:50)에 매시 50분마다 깨어나서,
-# 스크립트가 밴쿠버 현지 시각이 PUSH_HOUR(기본 6시)인지 확인한 뒤 보낸다.
+# 스크립트가 밴쿠버 현지 시각이 PUSH_HOUR(기본 7시)인지 확인한 뒤 보낸다.
 # 서머타임이 바뀌어도 cron을 안 고쳐도 되게 한 것. 월~토만.
 on:
   schedule:
@@ -32,5 +32,5 @@ jobs:
           GIST_ID: ${{ secrets.GIST_ID }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_PUBLIC_KEY: 'BCaFtissK74K-vlxdLsMc6jROSkovbucQ8Q6dHh9mpvVJ73_kcFuUZcatP8C7FXFD-IxQIwsCtWuwuC0JFENRkA'
-          PUSH_HOUR: ${{ vars.PUSH_HOUR || '6' }}
+          PUSH_HOUR: ${{ vars.PUSH_HOUR || '7' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
